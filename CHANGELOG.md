@@ -2,6 +2,14 @@
 
 Cada alteração entregue recebe um novo número (MAIOR.MENOR.CORREÇÃO). O número aparece na aba “Como citar”, na aba “Sincronização” e no rodapé do painel.
 
+## 1.1.4 · 22/12/2026
+
+- Visual: as cores passam a ser as da bandeira do Brasil (verde, amarelo e azul), no lugar do azul e rosa do Funga Capixaba. Aba “Sincronização”: instruções para cadastrar a chave do speciesLink (segredo SPLINK_API_KEY no GitHub).
+
+## 1.1.3 · 22/12/2026
+
+- Visual: o painel passa a usar as cores e o desenho do Funga Capixaba (cabeçalho branco com a faixa azul, branco e rosa, fundo azul-claro, abas com sublinhado rosa, tipografia Inter e Bricolage Grotesque), no lugar do cabeçalho azul sólido.
+
 ## 1.1.2 · 21/12/2026
 
 - Coleta: a primeira execução parou com HTTP 403 ao baixar os contornos das UFs do IBGE. Os contornos agora vêm do arquivo data/ufs.json (27 UFs, simplificado, cerca de 0,5 MB), e o IBGE só é consultado se o arquivo faltar; os erros de rede passam a informar o servidor que recusou.
