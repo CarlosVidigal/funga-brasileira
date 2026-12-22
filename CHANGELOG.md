@@ -2,6 +2,12 @@
 
 Cada alteração entregue recebe um novo número (MAIOR.MENOR.CORREÇÃO). O número aparece na aba “Como citar”, na aba “Sincronização” e no rodapé do painel.
 
+## 1.2.0 · 22/12/2026
+
+- Painel completo do Funga Capixaba adaptado ao Brasil (filtros, *taxa*, georreferência, painel, análises, qualidade dos dados, relatório em PDF, visões salvas, mapa de calor e coroplético), com as cores da bandeira do Brasil. A base é dividida por UF: o painel carrega só as UFs marcadas em “Estados (UF)”, e os limites municipais e o contorno vêm do IBGE para essas UFs.
+- Coleta: os registros passam a ser gravados no mesmo formato do Funga Capixaba (data/uf/XX.json, com iNaturalist, JABOT, GBIF e speciesLink); a classificação (data/taxonomia.json) e a conferência com a Flora e Funga do Brasil (data/funga-ffb.json) seguem o formato do painel.
+- Coleta mais rápida: iNaturalist em paralelo com as demais fontes; GBIF por conjunto de dados (sem paginação funda e sem perder registros sem data); 6 UFs ao mesmo tempo; limite de 30 minutos por fonte, com aproveitamento do que já chegou; o processo termina ao acabar, sem esperar os temporizadores.
+
 ## 1.1.4 · 22/12/2026
 
 - Visual: as cores passam a ser as da bandeira do Brasil (verde, amarelo e azul), no lugar do azul e rosa do Funga Capixaba. Aba “Sincronização”: instruções para cadastrar a chave do speciesLink (segredo SPLINK_API_KEY no GitHub).
