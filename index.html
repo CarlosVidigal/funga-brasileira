@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funga Brasil</title><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>body{font:15px system-ui,sans-serif;margin:0;color:#1b2a41}header{background:#1d4f9c;color:#fff;padding:12px 16px}nav button{border:0;background:none;padding:10px 14px;font:inherit;cursor:pointer}nav button[aria-selected=true]{border-bottom:3px solid #e8508a;font-weight:600}
+main{padding:12px 16px}main>p:first-child{margin:0 0 8px;text-align:left}#map{height:62vh;border-radius:8px}.hid{display:none}table{border-collapse:collapse;width:100%}td,th{padding:4px 8px;border-bottom:1px solid #dde}th{text-align:left}input{padding:6px;width:min(320px,100%)}footer{padding:12px 16px;color:#667;font-size:13px}</style></head>
+<body><header><b>Funga Brasil</b> · integração de registros e monitoramento da funga brasileira</header>
+<nav role="tablist"><button role="tab" data-tab="map" aria-selected="true">Mapa</button><button role="tab" data-tab="sp"><i>Taxa</i></button><button role="tab" data-tab="q">Qualidade dos dados</button><button role="tab" data-tab="met">Metodologia</button><button role="tab" data-tab="cite">Como citar</button><button role="tab" data-tab="sync">Sincronização</button></nav>
+<main>
+<p><label><input type="checkbox" id="dna" checked> Excluir amostras ambientais (DNA)</label></p>
+<section id="map-t"><p id="info">Carregando…</p><div id="map"></div><div id="ufbox"></div></section>
+<section id="sp-t" class="hid"><p><input id="busca" placeholder="Buscar espécie ou gênero"> <span id="spn"></span></p><table><thead><tr><th>Espécie</th><th>Família</th><th>Registros</th><th>UFs</th></tr></thead><tbody id="spb"></tbody></table></section>
+<section id="q-t" class="hid"><table><thead><tr><th>UF</th><th>Registros</th><th>Espécies</th><th>iNaturalist</th><th>GBIF</th><th>speciesLink</th></tr></thead><tbody id="qb"></tbody></table><p id="falhas"></p><h3>De onde vem o total</h3><table><thead><tr><th>Fonte</th><th>Lidos</th><th>Fora do Brasil</th><th>Duplicados</th><th>Coord. corrigidas</th><th>DNA ambiental</th><th>Na base</th></tr></thead><tbody id="fb"></tbody></table></section>
+<section id="met-t" class="hid"><p><b>Fontes.</b> iNaturalist (todas as observações de Fungi no Brasil), GBIF (Fungi, por UF; o conjunto do iNaturalist é descartado para não duplicar) e speciesLink (reino Fungi, por UF). A UF de cada registro vem da coordenada, sobre o contorno do IBGE, com tolerância na costa; sem coordenada, vale a UF declarada.</p><p><b>Tratamento.</b> Coordenada 0,0 vira “sem coordenadas”; latitude e longitude positivas são corrigidas quando o ponto com sinal negativo cai no Brasil; o que continua fora do Brasil é descartado e listado em data/registros-descartados.csv. Correções manuais ficam em data/coordenadas-correcoes.json. O mesmo espécime de herbário que chega por mais de um caminho é contado uma vez (chave instituição:número de catálogo).</p><p><b>Classificação.</b> Família, ordem, classe e filo vêm do GBIF; a ordem do Outline of Fungi (Wijayawardene et al. 2022) define a classe e o filo, e as correções de data/taxonomia-correcoes.json valem por cima. Famílias em mais de uma ordem aparecem em data/auditoria-taxonomia.json.</p><p><b>DNA ambiental.</b> Sequências de amostras de solo, de poucos locais e datas, inflam os totais; por isso a opção de excluí-las vem ligada.</p></section>
+<section id="cite-t" class="hid"><p>Fraga Junior, C. A. V. <b>Funga Brasil</b>: integração de registros e monitoramento da funga brasileira. Versão <span class="v"></span>. Dados de iNaturalist, GBIF e speciesLink; classificação conforme o Outline of Fungi. Acesso em <span id="hoje"></span>.</p></section>
+<section id="sync-t" class="hid"><p id="sync"></p></section>
+</main>
+<footer>Versão <span class="v"></span> · © 2026 Carlos Augusto Vidigal Fraga Jr. Todos os direitos reservados.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+const VERSOES=[{v:'1.1.2',d:'21/12/2026',t:'Coleta: contornos das UFs passam a vir do arquivo data/ufs.json, sem depender do servidor do IBGE (que recusou a execução do GitHub com HTTP 403); mensagens de erro de rede informam o servidor.'},{v:'1.1.1',d:'21/12/2026',t:'Mapa abre enquadrado no Brasil; aviso de base ainda não gerada com link direto para o fluxo no GitHub; caixa de DNA alinhada à esquerda.'},{v:'1.1.0',d:'14/12/2026',t:'Melhorias do Funga Capixaba: nomes do speciesLink sem gênero repetido, coordenadas corrigidas, duplicados por instituição:catálogo, DNA ambiental excluído por padrão, classificação pelo Outline, auditoria da taxonomia, “De onde vem o total” e Metodologia.'},{v:'1.0.1',d:'13/12/2026',t:'Fluxo de verificação automática e teste da estrutura.'},{v:'1.0.0',d:'12/12/2026',t:'Versão inicial em nível de Brasil: base por UF carregada sob demanda.'}];
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('pt-BR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('.v').forEach(e=>e.textContent=VERSOES[0].v);$('#hoje').textContent=new Date().toLocaleDateString('pt-BR');
+document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav [data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hid',s.id!==b.dataset.tab+'-t'));if(b.dataset.tab==='map')map.invalidateSize()});
+const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' HTTP '+r.status);return r.json()};
+const map=L.map('map');map.fitBounds([[-34,-74],[5.5,-34]]);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+let atual=null;const cache={};let layer=L.layerGroup().addTo(map);
+async function abrirUF(uf){atual=uf; // carrega só o arquivo da UF escolhida
+  $('#ufbox').innerHTML='Carregando '+uf+'…';
+  const j=cache[uf]||(cache[uf]=await get('data/uf/'+uf+'.json')),ix=Object.fromEntries(j.cols.map((c,i)=>[c,i]));
+  layer.clearLayers();let n=0,tot=0;const ex=$('#dna').checked;
+  for(const r of j.rows){if(ex&&r[ix.dna])continue;tot++;const la=r[ix.lat],lo=r[ix.lng];if(la==null||lo==null)continue;n++;
+    L.circleMarker([la,lo],{radius:3,color:'#e8508a',weight:1}).bindPopup(`<i>${esc(r[ix.sci])}</i><br>${esc(r[ix.date])} · ${esc(r[ix.src])}<br>${r[ix.alerta]?'<br>⚠ '+esc(r[ix.alerta]):''}<br><a href="${esc(r[ix.uri])}" target="_blank" rel="noopener">registro</a>`).addTo(layer)}
+  $('#ufbox').innerHTML=`${uf}: ${fmt(tot)} registros, ${fmt(n)} com coordenadas no mapa.`}
+(async()=>{try{
+  const R=await get('data/resumo.json'),ufs=Object.entries(R.ufs);
+  $('#info').textContent=`${fmt(R.total)} registros em ${ufs.length} unidades · clique numa UF para ver os pontos.`;
+  const max=Math.max(...ufs.map(([,u])=>u.n),1);
+  for(const[uf,u]of ufs)if(u.c)L.circleMarker(u.c,{radius:6+24*Math.sqrt(u.n/max),color:'#1d4f9c',fillOpacity:.35}).bindTooltip(`${uf}: ${fmt(u.n)}`).on('click',()=>abrirUF(uf)).addTo(map);
+  $('#qb').innerHTML=ufs.map(([uf,u])=>`<tr><td>${uf}</td><td>${fmt(u.n)}</td><td>${fmt(u.sp)}</td><td>${fmt(u.src.inat||0)}</td><td>${fmt(u.src.gbif||0)}</td><td>${fmt(u.src.splink||0)}</td></tr>`).join('');
+  $('#falhas').textContent=Object.keys(R.failures||{}).length?'Avisos da última coleta: '+Object.entries(R.failures).map(([k,v])=>k+' ('+v+')').join('; '):'Sem avisos na última coleta.';
+  $('#sync').textContent=`Base v${R.version} · atualizada em ${new Date(R.lastUpdated).toLocaleString('pt-BR')} · última verificação ${new Date(R.lastChecked).toLocaleString('pt-BR')}.`;
+  const T=await get('data/taxa.json'),mostra=()=>{const q=$('#busca').value.toLowerCase(),ex=$('#dna').checked,a=T.rows.map(r=>({s:r[0],f:r[4],n:r[1]-(ex?r[8]:0),u:r[2]})).filter(r=>r.n>0&&(r.s.toLowerCase().includes(q)||r.f.toLowerCase().includes(q)));
+    $('#spn').innerHTML=fmt(a.length)+' <i>taxa</i>';$('#spb').innerHTML=a.slice(0,300).map(r=>`<tr><td><i>${esc(r.s)}</i></td><td>${esc(r.f)}</td><td>${fmt(r.n)}</td><td>${r.u.join(', ')}</td></tr>`).join('')};
+  $('#busca').oninput=mostra;$('#dna').onchange=()=>{mostra();if(atual)abrirUF(atual)};mostra();
+  const nf={inat:'iNaturalist',gbif:'GBIF',splink:'speciesLink'};$('#fb').innerHTML=Object.entries(R.funil||{}).map(([k,f])=>`<tr><td>${nf[k]||k}</td><td>${fmt(f.lidos)}</td><td>${fmt(f.fora)}</td><td>${fmt(f.dup)}</td><td>${fmt(f.corrigidas)}</td><td>${fmt(f.dna)}</td><td>${fmt(f.final)}</td></tr>`).join('');
+}catch(e){const m=location.hostname.match(/^(.+)\.github\.io$/),rp=location.pathname.split('/')[1],lk=m&&rp?`https://github.com/${m[1]}/${rp}/actions/workflows/atualizar-base.yml`:'';
+  $('#info').innerHTML='<b>Base ainda não gerada.</b> A coleta ainda não rodou: no GitHub, abra '+(lk?`<a href="${lk}" target="_blank" rel="noopener">Actions › Atualizar Base Funga Brasil</a>`:'Actions › Atualizar Base Funga Brasil')+' e clique em “Run workflow”. Quando terminar, recarregue esta página. <small>('+esc(e.message)+')</small>'}})();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
