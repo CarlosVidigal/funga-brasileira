@@ -2,22 +2,23 @@
 /* Funga Brasil · coleta semanal. Grava data/uf/<UF>.json (um arquivo por UF, em colunas), data/resumo.json e data/taxa.json.
    Regras herdadas do Funga Capixaba: fonte que falha (ou volta com menos de metade) mantém os dados antigos; só sobe a versão se algo mudou. */
 import fs from 'node:fs/promises'; import path from 'node:path';
-import { num, dentro, ufDeEm, poligonosDe, montarNome, corrigirCoord, chaveDup, ehDNA, mapaOrdens, aplicarOutline } from './nucleo.mjs';
+import { num, dentro, ufDeEm, poligonosDe, corrigirCoord, chaveDup } from './nucleo.mjs';
+import { INAT_DS, RB_DS, JB, slimInat, slimGbif, slimSplink } from './registros.mjs';
 const DIR = path.resolve('data'), UFDIR = path.join(DIR, 'uf');
 // sigla, nome, código IBGE. A ordem alfabética dos nomes dá o índice do GADM no GBIF (ES = BRA.8_1)
 const UFL = [['AC','Acre',12],['AL','Alagoas',27],['AP','Amapá',16],['AM','Amazonas',13],['BA','Bahia',29],['CE','Ceará',23],['DF','Distrito Federal',53],['ES','Espírito Santo',32],['GO','Goiás',52],['MA','Maranhão',21],['MT','Mato Grosso',51],['MS','Mato Grosso do Sul',50],['MG','Minas Gerais',31],['PA','Pará',15],['PB','Paraíba',25],['PR','Paraná',41],['PE','Pernambuco',26],['PI','Piauí',22],['RJ','Rio de Janeiro',33],['RN','Rio Grande do Norte',24],['RS','Rio Grande do Sul',43],['RO','Rondônia',11],['RR','Roraima',14],['SC','Santa Catarina',42],['SP','São Paulo',35],['SE','Sergipe',28],['TO','Tocantins',17]];
-const COLS = ['id','src','sci','rank','lat','lng','date','mun','rec','inst','uri','cat','alerta','dna'];
-const INAT_DS = '50c9509d-22c7-4a22-a47d-8c48425ef4a7', MIN_RATIO = 0.5, LIM_GBIF = 95000, LIM_MS = 22 * 60 * 1000, SRCS = ['inat', 'gbif', 'splink'];
-const comTempo = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(new Error('tempo esgotado (22 min)')), ms))]);
+const MIN_RATIO = 0.5, LIM_GBIF = 95000, LIM_MS = 30 * 60 * 1000, LIM_INAT = 150 * 60 * 1000, SRCS = ['inat', 'gbif', 'splink'];
+const comTempo = (p, ms) => { let t; return Promise.race([p, new Promise((_, r) => { t = setTimeout(() => r(new Error('tempo esgotado')), ms); })]).finally(() => clearTimeout(t)); };
 const pool = async (itens, n, fn) => { const fila = [...itens]; await Promise.all(Array.from({ length: n }, async () => { while (fila.length) await fn(fila.shift()); })); };
+const gate = n => { let a = 0; const q = []; const prox = () => { if (a < n && q.length) { a++; q.shift()(); } }; return fn => new Promise((res, rej) => { q.push(() => fn().then(res, rej).finally(() => { a--; prox(); })); prox(); }); };
+const GB = gate(8), gj = url => GB(() => getJSON(url)); // no máximo 8 pedidos simultâneos ao GBIF
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function getJSON(url, n = 4) {
+async function getJSON(url, n = 5) {
   let e; for (let t = 0; t < n; t++) {
-    try { const r = await fetch(url, { signal: AbortSignal.timeout(60000), headers: { Accept: 'application/json', 'User-Agent': 'funga-brasil-atualizador' } });
+    try { const r = await fetch(url, { signal: AbortSignal.timeout(120000), headers: { Accept: 'application/json', 'User-Agent': 'funga-brasil-atualizador' } });
       if (r.ok) return await r.json(); e = new Error('HTTP ' + r.status + ' em ' + new URL(url).hostname); if (r.status >= 400 && r.status < 500 && r.status !== 429) break;
     } catch (x) { e = x; } await sleep(2000 * (t + 1)); } throw e;
 }
-const row = (id, src, sci, rank, lat, lng, date, mun, rec, inst, uri, cat = '', base = '') => [id, src, sci || '', rank || '', lat, lng, String(date || '').slice(0, 10), mun || '', rec || '', inst || '', uri || '', cat || '', '', ehDNA(sci, base) ? 1 : 0];
 const ufPerto = (lat, lng, tol) => { if (lat == null || lng == null) return null; let u = ufDe(lat, lng); if (u || !tol) return u; for (const [a, b] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]) for (const k of [0.2, 0.5, 1]) if ((u = ufDe(lat + a * tol * k, lng + b * tol * k))) return u; return null; };
 
 /* ---- limites das UFs (IBGE): atribui a UF por ponto-em-polígono quando a fonte não informa ---- */
@@ -36,30 +37,32 @@ async function limitesIBGE() {
 const ufDe = (lat, lng) => ufDeEm(POLI, lat, lng);
 
 /* ---- fontes ---- */
-async function coletarInat() { // todo o Brasil de uma vez (taxon 47170 = Fungi, place 6878 = Brasil); a UF vem do ponto
-  const out = []; let depois = 0;
+async function coletarInat(out) { // todo o Brasil de uma vez (taxon 47170 = Fungi, place 6878 = Brasil); a UF vem do ponto
+  let depois = 0;
   for (;;) {
     const j = await getJSON(`https://api.inaturalist.org/v1/observations?taxon_id=47170&place_id=6878&per_page=200&order=asc&order_by=id&id_above=${depois}&locale=pt-BR`);
     if (!j.results?.length) break;
     for (const o of j.results) { const c = o.geojson?.coordinates, lat = c ? +c[1] : null, lng = c ? +c[0] : null;
-      out.push({ uf: ufDe(lat, lng), r: row('i' + o.id, 'inat', o.taxon?.name, o.taxon?.rank, lat, lng, o.observed_on, o.place_guess, o.user?.login, '', o.uri) }); }
-    depois = j.results.at(-1).id; await sleep(1000);
+      out.push({ uf: ufDe(lat, lng), r: slimInat(o) }); }
+    depois = j.results.at(-1).id; await sleep(850);
   }
   return out;
 }
-const slimGbif = (o, uf) => ({ uf, r: row('g' + o.key, 'gbif', o.species || o.genus || o.family || o.scientificName, (o.taxonRank || '').toLowerCase(), o.decimalLatitude ?? null, o.decimalLongitude ?? null, o.eventDate, o.municipality || o.county, o.recordedBy, (o.institutionCode || '').toUpperCase(), 'https://www.gbif.org/occurrence/' + o.key, o.catalogNumber, o.basisOfRecord) });
-async function gbifPag(q, uf, out) { for (let off = 0; ; off += 300) {
-  const j = await getJSON(`https://api.gbif.org/v1/occurrence/search?${q}&limit=300&offset=${off}`);
-  for (const o of j.results || []) if (o.datasetKey !== INAT_DS) out.push(slimGbif(o, uf)); // iNaturalist já vem direto da fonte
-  if (j.endOfRecords || !j.results?.length) break; await sleep(150); } }
-async function gbifFaixa(base, uf, a, b, out) { // a API recusa offset > 100 mil: divide por anos
-  const q = `${base}&year=${a},${b}`, n = (await getJSON(`https://api.gbif.org/v1/occurrence/search?${q}&limit=0`)).count;
-  if (n > LIM_GBIF && a < b) { const m = Math.floor((a + b) / 2); await gbifFaixa(base, uf, a, m, out); await gbifFaixa(base, uf, m + 1, b, out); } else if (n) await gbifPag(q, uf, out);
+async function gbifPag(q, uf, out) { for (let off = 0; off < 99900; off += 300) {
+  const j = await gj(`https://api.gbif.org/v1/occurrence/search?${q}&limit=300&offset=${off}`);
+  for (const o of j.results || []) if (o.datasetKey !== INAT_DS) out.push({ uf, r: slimGbif(o) }); // iNaturalist já vem direto da fonte
+  if (j.endOfRecords || !j.results?.length) break; } }
+async function gbifFaixa(base, uf, a, b, out) { // conjunto com mais de 95 mil registros: divide por anos, em paralelo
+  const q = `${base}&year=${a},${b}`, n = (await gj(`https://api.gbif.org/v1/occurrence/search?${q}&limit=0`)).count;
+  if (n > LIM_GBIF && a < b) { const m = Math.floor((a + b) / 2); await Promise.all([gbifFaixa(base, uf, a, m, out), gbifFaixa(base, uf, m + 1, b, out)]); } else if (n) await gbifPag(q, uf, out);
 }
-async function coletarGbif(uf, i) {
-  const base = `taxonKey=5&country=BR&gadmGid=BRA.${i + 1}_1`, out = [];
-  const n = (await getJSON(`https://api.gbif.org/v1/occurrence/search?${base}&limit=0`)).count;
-  if (n <= LIM_GBIF) await gbifPag(base, uf, out); else { await gbifFaixa(base, uf, 1700, 2100, out); console.log(`gbif ${uf}: ${n} informados; ${out.length} lidos por faixa de ano (sem data não entram)`); }
+async function coletarGbif(uf, i, out) {
+  const base = `taxonKey=5&country=BR&gadmGid=BRA.${i + 1}_1`, n = (await gj(`https://api.gbif.org/v1/occurrence/search?${base}&limit=0`)).count;
+  if (n <= 20000) { await gbifPag(base, uf, out); return out; }
+  // UF grande: uma consulta por conjunto de dados (herbário/coleção), em paralelo; a paginação fica curta e rápida
+  const f = await gj(`https://api.gbif.org/v1/occurrence/search?${base}&limit=0&facet=datasetKey&facetLimit=1500`), ds = (f.facets?.[0]?.counts || []).filter(d => d.name !== INAT_DS);
+  await pool(ds, 6, d => d.count <= LIM_GBIF ? gbifPag(`${base}&datasetKey=${d.name}`, uf, out) : gbifFaixa(`${base}&datasetKey=${d.name}`, uf, 1700, 2100, out));
+  const cob = ds.reduce((x, d) => x + d.count, 0); if (cob < n * 0.97) console.log(`gbif ${uf}: ${n} informados, ${cob} nos ${ds.length} conjuntos listados`);
   return out;
 }
 async function coletarSplink(uf, nome) {
@@ -69,71 +72,81 @@ async function coletarSplink(uf, nome) {
     const j = await getJSON(`https://specieslink.net/ws/1.0/search?kingdom=Fungi&stateProvince=${est}&offset=${off}&limit=1000&apikey=${encodeURIComponent(chave)}`);
     if (j.error || j.detail) throw new Error('speciesLink: ' + (j.error || j.detail)); total ??= j.numberMatched ?? null;
     const fs_ = j.features || [];
-    if (off === 0 && fs_[0]) console.log(`splink ${uf}: campos`, Object.keys(fs_[0].properties || {}).join(','));
-    for (const f of fs_) { const p = {}; for (const [k, v] of Object.entries(f.properties || {})) p[k.toLowerCase()] = v; // a API usa minúsculas
-      const c = f.geometry?.coordinates, cat = p.catalognumber, inst = String(p.institutioncode || '').toUpperCase(), { nome: nm, rank } = montarNome(p.genus, p.species || p.specificepithet);
-      const id = 'sl' + (cat ? [p.institutioncode, p.collectioncode, cat].filter(Boolean).join(':') : p.barcode || off + out.size);
-      const d = p.yearcollected ? [p.yearcollected, p.monthcollected, p.daycollected].filter(Boolean).map(x => String(x).padStart(2, '0')).join('-').replace(/^(\d{2})(\d{2})/, '$1$2') : '';
-      out.set(id, { uf, r: row(id, 'splink', nm || p.family, rank || (p.genus ? 'genus' : 'family'), num(p.decimallatitude) ?? (c ? +c[1] : null), num(p.decimallongitude) ?? (c ? +c[0] : null), d, p.county, p.collector || p.recordedby, inst,
-        p.collectionid && cat ? `https://specieslink.net/search/records/collectioncode/${String(p.collectionid).match(/(\d+)\/?$/)?.[1]}/catalognumber/${encodeURIComponent(cat)}` : 'https://specieslink.net/search/', cat) }); }
+    for (const f of fs_) { const r = slimSplink(f); if (!out.has(r.id)) out.set(r.id, { uf, r }); }
     if (fs_.length < 1000 || (total && off + 1000 >= total)) break; await sleep(500);
   }
   return [...out.values()];
 }
 
-/* ---- base atual, mescla e saída ---- */
 async function lerUF(uf) { try { return JSON.parse(await fs.readFile(path.join(UFDIR, uf + '.json'), 'utf8')); } catch { return null; } }
 const lerJ = async (f, pad) => JSON.parse(await fs.readFile(path.join(DIR, f), 'utf8').catch(() => 'null')) ?? pad;
-async function classificar(nomes, tax, mapa, corr) { // GBIF dá família/ordem; o Outline manda em ordem → classe → filo
-  const novos = nomes.filter(n => !tax[n]).slice(0, 20000);
-  await pool(novos, 8, async n => { try { const j = await getJSON(`https://api.gbif.org/v1/species/match?name=${encodeURIComponent(n)}&kingdom=Fungi`, 2);
-    tax[n] = aplicarOutline({ aceito: j.synonym ? (j.species || n) : n, familia: j.family || '', ordem: j.order || '', classe: j.class || '', filo: j.phylum || '' }, mapa, corr); } catch {} });
+const TIPOS = ['inat', 'jabot', 'gbif', 'splink', 'sibbr'], fonteDe = r => r.via || r.src, achatar = raw => TIPOS.flatMap(t => raw?.[t] || []);
+const camposLinhagem = j => [j.kingdom || '', j.phylum || '', j.class || '', j.order || '', j.family || ''];
+const matchOk = j => j && j.matchType && j.matchType !== 'NONE' && (j.confidence == null || j.confidence >= 90);
+async function resolverLinhagem(nome) { // GBIF Backbone: primeiro com a dica kingdom=Fungi; sem ela revela o que não é Fungi (Myxomycetes, Oomycota)
+  const b = 'https://api.gbif.org/v1/species/match?strict=false&name=' + encodeURIComponent(nome);
+  let j = await gj(b + '&kingdom=Fungi'); if (matchOk(j) && j.kingdom === 'Fungi') return camposLinhagem(j);
+  j = await gj(b); return matchOk(j) ? camposLinhagem(j) : [];
+}
+async function atualizarTaxonomia(nomes) { // formato do painel: data/taxonomia.json { taxa: { chave: [reino, filo, classe, ordem, família] } }
+  const ant = await lerJ('taxonomia.json', { taxa: {} }), taxa = {};
+  for (const [k, v] of Object.entries(ant.taxa || {})) if (nomes.has(k)) taxa[k] = v;
+  const faltam = [...nomes].filter(([k]) => !(k in taxa)).slice(0, 25000); let i = 0, falhas = 0, novos = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => { while (i < faltam.length && falhas < 60) { const [k, nome] = faltam[i++]; try { taxa[k] = await resolverLinhagem(nome); novos++; falhas = 0; } catch { falhas++; } } }));
+  const final = {}; for (const k of Object.keys(taxa).sort()) final[k] = taxa[k];
+  await fs.writeFile(path.join(DIR, 'taxonomia.json'), JSON.stringify({ source: 'GBIF Backbone (species/match)', generated: new Date().toISOString(), fields: ['kingdom', 'phylum', 'class', 'order', 'family'], taxa: final }));
+  console.log(`Taxonomia: ${Object.keys(final).length} nomes (${novos} novos; faltam ${nomes.size - Object.keys(final).length}).`);
+  return { ok: falhas < 60, total: Object.keys(final).length, novos };
 }
 async function main() {
   await fs.mkdir(UFDIR, { recursive: true }); await limites();
-  const correcoes = await lerJ('coordenadas-correcoes.json', {}), corrTax = await lerJ('taxonomia-correcoes.json', {}), outline = await lerJ('outline-fungi.json', null), mapa = mapaOrdens(outline);
+  try { const j = await gj(`https://api.gbif.org/v1/occurrence/search?datasetKey=${RB_DS}&limit=1`); JB.pub = j.results?.[0]?.publishingOrgKey || ''; } catch { /* o JABOT também é reconhecido por outros critérios */ }
+  const correcoes = await lerJ('coordenadas-correcoes.json', {});
   const falhas = {}, ok = { inat: false, gbif: {}, splink: {} }, novos = [], t0 = {};
-  const tent = async (nome, fn) => { const t = Date.now(); try { return await fn(); } catch (e) { falhas[nome] = String(e.message || e); console.log(`::warning::${nome}: ${falhas[nome]}`); } finally { t0[nome.split(' ')[0]] = (t0[nome.split(' ')[0]] || 0) + Math.round((Date.now() - t) / 1000); } };
-  const inat = await tent('inat', () => comTempo(coletarInat(), LIM_MS)); if (inat) { ok.inat = true; novos.push(...inat); }
-  await pool(UFL.map(([uf, nome, , ]) => [uf, nome]).map(([uf, nome], i) => [uf, nome, i]), 4, async ([uf, nome, i]) => { // 4 UFs ao mesmo tempo, cada fonte com limite de 22 min
-    const g = await tent('gbif ' + uf, () => comTempo(coletarGbif(uf, i), LIM_MS)); if (g) { ok.gbif[uf] = true; novos.push(...g); }
+  const tent = async (nome, fn) => { const t = Date.now(), k = nome.split(' ')[0]; try { return await fn(); } catch (e) { falhas[nome] = String(e.message || e); console.log(`::warning::${nome}: ${falhas[nome]}`); } finally { t0[k] = (t0[k] || 0) + Math.round((Date.now() - t) / 1000); } };
+  const accI = [], pInat = tent('inat', () => comTempo(coletarInat(accI), LIM_INAT)); // iNaturalist roda ao mesmo tempo que o resto
+  await pool(UFL.map(([uf, nome], i) => [uf, nome, i]), 6, async ([uf, nome, i]) => { // 6 UFs ao mesmo tempo, cada fonte com limite de 30 min
+    const acc = [], g = await tent('gbif ' + uf, () => comTempo(coletarGbif(uf, i, acc), LIM_MS));
+    if (g) ok.gbif[uf] = true; novos.push(...acc); // se o tempo acabar, o que já chegou é aproveitado (os antigos continuam guardados)
     const s = await tent('splink ' + uf, () => comTempo(coletarSplink(uf, nome), LIM_MS)); if (s) { ok.splink[uf] = true; novos.push(...s); }
-    console.log(`${uf}: ok`); });
+    console.log(`${uf}: gbif ${acc.length}${g ? '' : ' (incompleto)'}, splink ${s ? s.length : 'falhou/sem chave'}`); });
+  if (await pInat) ok.inat = true; novos.push(...accI); console.log(`iNaturalist: ${accI.length}${ok.inat ? '' : ' (incompleto)'}`);
+
   const funil = {}, F = s => funil[s] ??= { lidos: 0, fora: 0, dup: 0, dna: 0, corrigidas: 0, final: 0 }, desc = ['id,fonte,lat,lng,motivo'], trat = [];
-  for (const { uf, r } of novos) { const f = F(r[1]); f.lidos++; const c = correcoes[r[0]]; let lat = r[4], lng = r[5], al = '';
-    if (c) { lat = c.lat ?? null; lng = c.lng ?? null; al = `correção manual: ${c.motivo || ''} (original ${r[4]}, ${r[5]})`; f.corrigidas++; }
+  for (const { uf, r } of novos) { const f = F(fonteDe(r)); f.lidos++; const c = correcoes[r.id]; let lat = r.lat, lng = r.lng, al = '';
+    if (c) { lat = c.lat ?? null; lng = c.lng ?? null; al = `correção manual: ${c.motivo || ''} (original ${r.lat}, ${r.lng})`; f.corrigidas++; }
     else { const k = corrigirCoord(lat, lng, (a, b) => ufDe(a, b)); ({ lat, lng } = k); al = k.alerta; if (k.corrigida) f.corrigidas++; }
-    const u = ufPerto(lat, lng, r[1] === 'inat' ? 0.25 : 0.05); // tolerância na costa e para coordenadas obscurecidas do iNaturalist
-    if (lat != null && !u) { f.fora++; desc.push([r[0], r[1], lat, lng, 'fora do contorno do Brasil'].join(',')); continue; }
-    if (u && uf && u !== uf) al += (al ? '; ' : '') + 'UF declarada: ' + uf;
-    r[4] = lat; r[5] = lng; r[12] = al; trat.push({ uf: u || uf || 'BR', r }); }
-  const ant = {}; for (const u of [...UFL.map(x => x[0]), 'BR']) { const a = await lerUF(u); if (a) ant[u] = a.rows; }
+    const u = ufPerto(lat, lng, r.src === 'inat' ? 0.25 : 0.05); // tolerância na costa e para coordenadas obscurecidas do iNaturalist
+    if (lat != null && !u) { f.fora++; desc.push([r.id, r.src, lat, lng, 'fora do contorno do Brasil'].join(',')); continue; }
+    if (u && uf && u !== uf && r.src !== 'inat') al += (al ? '; ' : '') + 'UF declarada na origem: ' + uf;
+    r.lat = lat ?? null; r.lng = lng ?? null; if (al) r.alerta = al; trat.push({ uf: u || uf || 'BR', r }); }
+
+  const ant = {}, ufs = [...UFL.map(x => x[0]), 'BR']; for (const u of ufs) { const a = await lerUF(u); if (a) ant[u] = achatar(a.raw); }
   const quedas = new Set(), manter = [];
   for (const src of SRCS) { const okU = u => src === 'inat' ? ok.inat : ok[src][u];
-    const antes = Object.entries(ant).flatMap(([u, rs]) => okU(u) ? rs.filter(r => r[1] === src) : []).length, agora = trat.filter(t => t.r[1] === src).length;
+    const antes = Object.entries(ant).flatMap(([u, rs]) => okU(u) ? rs.filter(r => fonteDe(r) === src) : []).length, agora = trat.filter(t => fonteDe(t.r) === src).length;
     if (antes >= 20 && agora < antes * MIN_RATIO) { quedas.add(src); falhas[src] = `voltou com ${agora} contra ${antes}; mantidos os anteriores`; }
-    for (const [u, rs] of Object.entries(ant)) if (quedas.has(src) || !okU(u)) manter.push(...rs.filter(r => r[1] === src).map(r => ({ uf: u, r }))); }
+    for (const [u, rs] of Object.entries(ant)) if (quedas.has(src) || !okU(u)) manter.push(...rs.filter(r => fonteDe(r) === src).map(r => ({ uf: u, r }))); }
+  const base = [...trat.filter(t => !quedas.has(fonteDe(t.r))), ...manter].sort((a, b) => SRCS.indexOf(fonteDe(a.r)) - SRCS.indexOf(fonteDe(b.r)) || (a.r.id < b.r.id ? -1 : 1));
   const vistos = new Set(), chaves = new Set(), porUF = {};
-  const base = [...trat.filter(t => !quedas.has(t.r[1])), ...manter].sort((a, b) => SRCS.indexOf(a.r[1]) - SRCS.indexOf(b.r[1]) || (a.r[0] < b.r[0] ? -1 : 1));
-  for (const { uf, r } of base) { const f = F(r[1]), k = chaveDup(r[9], r[11]); // duplicados: id repetido ou mesmo instituição:catálogo
-    if (vistos.has(r[0]) || (k && chaves.has(k))) { f.dup++; continue; } vistos.add(r[0]); if (k) chaves.add(k); f.final++; if (r[13]) f.dna++; (porUF[uf] ??= []).push(r); }
-  const tax = await lerJ('taxonomia.json', {}), especies = [...new Set(base.filter(t => t.r[3] === 'species').map(t => t.r[2]))];
-  await tent('taxonomia', () => classificar(especies, tax, mapa, corrTax));
-  const resumo = { funga: 2, ufs: {}, funil, tempos: t0 }, taxa = new Map(); let mudou = false, total = 0;
-  const velho = await lerJ('resumo.json', {}), nomeUF = Object.fromEntries(UFL.map(u => [u[0], u[0]]));
-  for (const uf of Object.keys(porUF)) { const rows = porUF[uf].sort((a, b) => a[0] < b[0] ? -1 : 1), cont = {}, esp = new Set();
-    for (const r of rows) { cont[r[1]] = (cont[r[1]] || 0) + 1; if (r[3] === 'species' && r[2]) { esp.add(r[2]); const t = taxa.get(r[2]) || [r[2], 0, new Set(), 0]; t[1]++; if (r[13]) t[3]++; t[2].add(uf); taxa.set(r[2], t); } }
-    if (JSON.stringify(ant[uf] || []) !== JSON.stringify(rows)) { mudou = true; await fs.writeFile(path.join(UFDIR, uf + '.json'), JSON.stringify({ funga: 2, uf, cols: COLS, rows })); }
-    total += rows.length; resumo.ufs[uf] = { n: rows.length, sp: esp.size, src: cont, c: POLI.find(f => f.uf === uf)?.c }; }
+  for (const { uf, r } of base) { const f = F(fonteDe(r)), k = chaveDup(r.inst, r.cat); // duplicados: id repetido ou mesma instituição:catálogo
+    if (vistos.has(r.id) || (k && chaves.has(k))) { f.dup++; continue; } vistos.add(r.id); if (k) chaves.add(k); f.final++; if (/MATERIAL_SAMPLE/.test(r.ds || '')) f.dna++; (porUF[uf] ??= []).push(r); }
+
+  const nomes = new Map(); for (const rs of Object.values(porUF)) for (const r of rs) if (r.k && r.sci && !nomes.has(r.k)) nomes.set(r.k, r.sci);
+  await tent('taxonomia', () => atualizarTaxonomia(nomes));
+  const velho = await lerJ('resumo.json', {}), resumo = { funga: 2, ufs: {}, funil, tempos: t0 }; let mudou = false, total = 0;
+  const antIds = new Set(Object.values(ant).flat().map(r => r.id)), novosIds = new Set(base.filter(t => vistos.has(t.r.id)).map(t => t.r.id));
+  for (const uf of Object.keys(porUF)) { const rs = porUF[uf].sort((a, b) => a.id < b.id ? -1 : 1), raw = { inat: [], jabot: [], gbif: [], sibbr: [], splink: [] }, cont = { inat: 0, jabot: 0, gbif: 0, splink: 0 }, esp = new Set();
+    for (const r of rs) { (raw[r.src] ??= []).push(r); cont[r.src] = (cont[r.src] || 0) + 1; if (r.rank === 'species' && r.sci) esp.add(r.k); }
+    const sai = JSON.stringify({ funga: 1, uf, raw }); if (JSON.stringify({ funga: 1, uf, raw: await lerUF(uf).then(a => a?.raw) }) !== sai) { mudou = true; await fs.writeFile(path.join(UFDIR, uf + '.json'), sai); }
+    total += rs.length; resumo.ufs[uf] = { n: rs.length, sp: esp.size, src: cont, c: POLI.find(f => f.uf === uf)?.c }; }
   if (!Object.keys(resumo.ufs).length) throw new Error('Nenhuma fonte retornou dados.');
-  const fam = {}; for (const t of Object.values(tax)) if (t.familia && t.ordem) (fam[t.familia] ??= new Set()).add(t.ordem);
-  await fs.writeFile(path.join(DIR, 'taxonomia.json'), JSON.stringify(tax));
-  await fs.writeFile(path.join(DIR, 'auditoria-taxonomia.json'), JSON.stringify({ familiasEmMaisDeUmaOrdem: Object.fromEntries(Object.entries(fam).filter(([, o]) => o.size > 1).map(([f, o]) => [f, [...o]])), semClassificacao: especies.filter(n => !tax[n]?.familia).length }, null, 1));
+  const agora = new Date(), adicionados = [...novosIds].filter(i => !antIds.has(i)).length, removidos = [...antIds].filter(i => !novosIds.has(i)).length;
+  const hist = velho.syncHistory || []; if (mudou || !velho.version) hist.push({ label: agora.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), t: agora.toISOString(), added: adicionados, changed: 0, removed: removidos });
   await fs.writeFile(path.join(DIR, 'registros-descartados.csv'), desc.join('\n'));
-  const agora = new Date().toISOString(), version = (velho.version || 0) + (mudou || !velho.version ? 1 : 0);
-  Object.assign(resumo, { version, lastUpdated: mudou ? agora : velho.lastUpdated || agora, lastChecked: agora, total, failures: falhas });
+  const version = (velho.version || 0) + (mudou || !velho.version ? 1 : 0);
+  Object.assign(resumo, { version, lastUpdated: mudou ? agora.toISOString() : velho.lastUpdated || agora.toISOString(), lastChecked: agora.toISOString(), total, failures: falhas, syncHistory: hist.slice(-104) });
   await fs.writeFile(path.join(DIR, 'resumo.json'), JSON.stringify(resumo));
-  await fs.writeFile(path.join(DIR, 'taxa.json'), JSON.stringify({ funga: 2, cols: ['sci', 'n', 'ufs', 'aceito', 'familia', 'ordem', 'classe', 'filo', 'nDna'], rows: [...taxa.values()].map(t => { const c = tax[t[0]] || {}; return [t[0], t[1], [...t[2]].sort(), c.aceito || t[0], c.familia || '', c.ordem || '', c.classe || '', c.filo || '', t[3]]; }).sort((a, b) => b[1] - a[1]) }));
   console.log(`Base v${version}: ${total} registros, ${Object.keys(falhas).length} avisos.`);
 }
-main().catch(e => { console.error(e); process.exit(1); });
+main().then(() => process.exit(0)).catch(e => { console.error(e); process.exit(1); }); // sai ao terminar, sem esperar temporizadores
