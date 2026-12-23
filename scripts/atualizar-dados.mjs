@@ -11,11 +11,12 @@ const MIN_RATIO = 0.5, LIM_GBIF = 95000, LIM_MS = 30 * 60 * 1000, LIM_INAT = 150
 const comTempo = (p, ms) => { let t; return Promise.race([p, new Promise((_, r) => { t = setTimeout(() => r(new Error('tempo esgotado')), ms); })]).finally(() => clearTimeout(t)); };
 const pool = async (itens, n, fn) => { const fila = [...itens]; await Promise.all(Array.from({ length: n }, async () => { while (fila.length) await fn(fila.shift()); })); };
 const gate = n => { let a = 0; const q = []; const prox = () => { if (a < n && q.length) { a++; q.shift()(); } }; return fn => new Promise((res, rej) => { q.push(() => fn().then(res, rej).finally(() => { a--; prox(); })); prox(); }); };
-const GB = gate(8), gj = url => GB(() => getJSON(url)); // no máximo 8 pedidos simultâneos ao GBIF
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const addAll = (d, a) => { for (const x of a) d.push(x); }; // push(...lista) estoura a pilha com mais de ~100 mil itens
+const GB = gate(4), gj = url => GB(() => getJSON(url)); // no máximo 4 pedidos simultâneos ao GBIF
+const sleep = ms => process.env.FUNGA_TESTE ? Promise.resolve() : new Promise(r => setTimeout(r, ms)); // FUNGA_TESTE=1 só nos testes
 async function getJSON(url, n = 5) {
   let e; for (let t = 0; t < n; t++) {
-    try { const r = await fetch(url, { signal: AbortSignal.timeout(120000), headers: { Accept: 'application/json', 'User-Agent': 'funga-brasil-atualizador' } });
+    try { const r = await fetch(url, { signal: AbortSignal.timeout(90000), headers: { Accept: 'application/json', 'User-Agent': 'funga-brasil-atualizador' } });
       if (r.ok) return await r.json(); e = new Error('HTTP ' + r.status + ' em ' + new URL(url).hostname); if (r.status >= 400 && r.status < 500 && r.status !== 429) break;
     } catch (x) { e = x; } await sleep(2000 * (t + 1)); } throw e;
 }
@@ -61,7 +62,9 @@ async function coletarGbif(uf, i, out) {
   if (n <= 20000) { await gbifPag(base, uf, out); return out; }
   // UF grande: uma consulta por conjunto de dados (herbário/coleção), em paralelo; a paginação fica curta e rápida
   const f = await gj(`https://api.gbif.org/v1/occurrence/search?${base}&limit=0&facet=datasetKey&facetLimit=1500`), ds = (f.facets?.[0]?.counts || []).filter(d => d.name !== INAT_DS);
-  await pool(ds, 6, d => d.count <= LIM_GBIF ? gbifPag(`${base}&datasetKey=${d.name}`, uf, out) : gbifFaixa(`${base}&datasetKey=${d.name}`, uf, 1700, 2100, out));
+  const ruins = []; const um = async d => { try { await (d.count <= LIM_GBIF ? gbifPag(`${base}&datasetKey=${d.name}`, uf, out) : gbifFaixa(`${base}&datasetKey=${d.name}`, uf, 1700, 2100, out)); } catch { ruins.push(d); } };
+  await pool(ds, 4, um); if (ruins.length) { await sleep(15000); const de_novo = ruins.splice(0); await pool(de_novo, 2, um); } // segunda chance para o que falhou
+  if (ruins.length) throw new Error(`${ruins.length} conjunto(s) de dados não chegaram (o restante foi guardado)`);
   const cob = ds.reduce((x, d) => x + d.count, 0); if (cob < n * 0.97) console.log(`gbif ${uf}: ${n} informados, ${cob} nos ${ds.length} conjuntos listados`);
   return out;
 }
@@ -105,12 +108,13 @@ async function main() {
   const falhas = {}, ok = { inat: false, gbif: {}, splink: {} }, novos = [], t0 = {};
   const tent = async (nome, fn) => { const t = Date.now(), k = nome.split(' ')[0]; try { return await fn(); } catch (e) { falhas[nome] = String(e.message || e); console.log(`::warning::${nome}: ${falhas[nome]}`); } finally { t0[k] = (t0[k] || 0) + Math.round((Date.now() - t) / 1000); } };
   const accI = [], pInat = tent('inat', () => comTempo(coletarInat(accI), LIM_INAT)); // iNaturalist roda ao mesmo tempo que o resto
-  await pool(UFL.map(([uf, nome], i) => [uf, nome, i]), 6, async ([uf, nome, i]) => { // 6 UFs ao mesmo tempo, cada fonte com limite de 30 min
-    const acc = [], g = await tent('gbif ' + uf, () => comTempo(coletarGbif(uf, i, acc), LIM_MS));
-    if (g) ok.gbif[uf] = true; novos.push(...acc); // se o tempo acabar, o que já chegou é aproveitado (os antigos continuam guardados)
-    const s = await tent('splink ' + uf, () => comTempo(coletarSplink(uf, nome), LIM_MS)); if (s) { ok.splink[uf] = true; novos.push(...s); }
+  await pool(UFL.map(([uf, nome], i) => [uf, nome, i]), 4, async ([uf, nome, i]) => { // 4 UFs ao mesmo tempo, cada fonte com limite de 30 min
+    const acc = []; let g = await tent('gbif ' + uf, () => comTempo(coletarGbif(uf, i, acc), LIM_MS));
+    if (!g) { await sleep(20000); g = await tent('gbif ' + uf + ' (2ª tentativa)', () => comTempo(coletarGbif(uf, i, acc), LIM_MS)); if (g) { delete falhas['gbif ' + uf]; delete falhas['gbif ' + uf + ' (2ª tentativa)']; } } // segunda tentativa; o repetido sai na deduplicação
+    if (g) ok.gbif[uf] = true; addAll(novos, acc); // se o tempo acabar, o que já chegou é aproveitado (os antigos continuam guardados)
+    const s = await tent('splink ' + uf, () => comTempo(coletarSplink(uf, nome), LIM_MS)); if (s) { ok.splink[uf] = true; addAll(novos, s); }
     console.log(`${uf}: gbif ${acc.length}${g ? '' : ' (incompleto)'}, splink ${s ? s.length : 'falhou/sem chave'}`); });
-  if (await pInat) ok.inat = true; novos.push(...accI); console.log(`iNaturalist: ${accI.length}${ok.inat ? '' : ' (incompleto)'}`);
+  if (await pInat) ok.inat = true; addAll(novos, accI); console.log(`iNaturalist: ${accI.length}${ok.inat ? '' : ' (incompleto)'}`);
 
   const funil = {}, F = s => funil[s] ??= { lidos: 0, fora: 0, dup: 0, dna: 0, corrigidas: 0, final: 0 }, desc = ['id,fonte,lat,lng,motivo'], trat = [];
   for (const { uf, r } of novos) { const f = F(fonteDe(r)); f.lidos++; const c = correcoes[r.id]; let lat = r.lat, lng = r.lng, al = '';
@@ -126,7 +130,7 @@ async function main() {
   for (const src of SRCS) { const okU = u => src === 'inat' ? ok.inat : ok[src][u];
     const antes = Object.entries(ant).flatMap(([u, rs]) => okU(u) ? rs.filter(r => fonteDe(r) === src) : []).length, agora = trat.filter(t => fonteDe(t.r) === src).length;
     if (antes >= 20 && agora < antes * MIN_RATIO) { quedas.add(src); falhas[src] = `voltou com ${agora} contra ${antes}; mantidos os anteriores`; }
-    for (const [u, rs] of Object.entries(ant)) if (quedas.has(src) || !okU(u)) manter.push(...rs.filter(r => fonteDe(r) === src).map(r => ({ uf: u, r }))); }
+    for (const [u, rs] of Object.entries(ant)) if (quedas.has(src) || !okU(u)) addAll(manter, rs.filter(r => fonteDe(r) === src).map(r => ({ uf: u, r }))); }
   const base = [...trat.filter(t => !quedas.has(fonteDe(t.r))), ...manter].sort((a, b) => SRCS.indexOf(fonteDe(a.r)) - SRCS.indexOf(fonteDe(b.r)) || (a.r.id < b.r.id ? -1 : 1));
   const vistos = new Set(), chaves = new Set(), porUF = {};
   for (const { uf, r } of base) { const f = F(fonteDe(r)), k = chaveDup(r.inst, r.cat); // duplicados: id repetido ou mesma instituição:catálogo
