@@ -2,6 +2,10 @@
 
 Cada alteração entregue recebe um novo número (MAIOR.MENOR.CORREÇÃO). O número aparece na aba “Como citar”, na aba “Sincronização” e no rodapé do painel.
 
+## 1.2.2 · 23/12/2026
+
+- Classificação pelo Outline of Fungi completo: novo script scripts/importar-outline.mjs (importa filos, classes, ordens, famílias, gêneros e sinônimos da página do Outline) e arquivos data/outline-fungi.json (19 filos, 83 classes, 320 ordens) e data/outline-taxa.json (1.220 famílias, 10.691 gêneros). A rotina usa o gênero do nome aceito pelo GBIF para definir a família, a ordem, a classe e o filo; gêneros fora do Outline usam a família do GBIF com os sinônimos do Outline; correções manuais (data/taxonomia-correcoes.json, por nome, gênero ou família) valem por cima; a auditoria (data/auditoria-taxonomia.json) lista famílias diferentes do GBIF, gêneros com mais de uma família e ordens fora do Outline. A resposta do GBIF fica guardada em data/taxonomia.json (campo base), e uma mudança no Outline ou nas correções reclassifica tudo sem consultar o GBIF de novo.
+
 ## 1.2.1 · 22/12/2026
 
 - Coleta: corrigido o erro “Maximum call stack size exceeded” que derrubava a execução depois de baixar tudo (listas com mais de 100 mil itens eram passadas de uma vez só); corrigido o erro do speciesLink quando o campo da espécie traz texto como “Penicillium (Subgen. …)”; o GBIF passa a usar 4 pedidos simultâneos e 4 UFs ao mesmo tempo, tenta de novo os conjuntos de dados que falham e repete a UF uma vez antes de dar a fonte por incompleta.
