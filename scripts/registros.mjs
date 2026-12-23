@@ -76,7 +76,7 @@ function slimSplink(f) {
   const p = Object.fromEntries(Object.entries(f.properties || {}).map(([k, v]) => [k.toLowerCase(), v])), c = f.geometry?.coordinates;
   const lat = num(p.decimallatitude) ?? (c ? +c[1] : null);
   const lng = num(p.decimallongitude) ?? (c ? +c[0] : null);
-  const gen = String(p.genus || '').trim(), ep = String(p.specificepithet || p.species || '').trim().replace(new RegExp('^' + gen + '\\s+', 'i'), '').split(' ')[0];
+  const gen = String(p.genus || '').trim(), ep = semGenero(gen, p.specificepithet || p.species);
   let sci = '', rank = '';
   if (gen && ep) { sci = `${gen} ${ep}`; rank = 'species'; }
   else if (gen) { sci = gen; rank = 'genus'; }
@@ -99,4 +99,6 @@ function slimSplink(f) {
     cat: String(p.catalognumber || ''), uri: linkSplink(p), ds: ['speciesLink', inst, p.collectioncode].filter(Boolean).join(' · '), inatId: 0
   };
 }
-export { INAT_DS, RB_DS, JB, norm, keyOf, slimInat, slimGbif, slimSplink };
+// epíteto sem o gênero repetido; textos como “Penicillium (Subgen. …)” não são epíteto
+function semGenero(gen, e) { let t = String(e || '').trim(); if (gen && t.toLowerCase().startsWith(gen.toLowerCase() + ' ')) t = t.slice(gen.length + 1).trim(); const w = t.split(' ')[0]; return /^[a-z][a-z-]+$/.test(w) ? w : ''; }
+export { semGenero, INAT_DS, RB_DS, JB, norm, keyOf, slimInat, slimGbif, slimSplink };
