@@ -2,7 +2,7 @@
 /* Funga Brasil · coleta semanal. Grava data/uf/<UF>.json (um arquivo por UF, em colunas), data/resumo.json e data/taxa.json.
    Regras herdadas do Funga Capixaba: fonte que falha (ou volta com menos de metade) mantém os dados antigos; só sobe a versão se algo mudou. */
 import fs from 'node:fs/promises'; import path from 'node:path';
-import { num, dentro, ufDeEm, poligonosDe, corrigirCoord, chaveDup } from './nucleo.mjs';
+import { num, dentro, ufDeEm, poligonosDe, corrigirCoord, chaveDup, mapaOrdens, linhagem } from './nucleo.mjs';
 import { INAT_DS, RB_DS, JB, slimInat, slimGbif, slimSplink } from './registros.mjs';
 const DIR = path.resolve('data'), UFDIR = path.join(DIR, 'uf');
 // sigla, nome, código IBGE. A ordem alfabética dos nomes dá o índice do GADM no GBIF (ES = BRA.8_1)
@@ -84,22 +84,29 @@ async function coletarSplink(uf, nome) {
 async function lerUF(uf) { try { return JSON.parse(await fs.readFile(path.join(UFDIR, uf + '.json'), 'utf8')); } catch { return null; } }
 const lerJ = async (f, pad) => JSON.parse(await fs.readFile(path.join(DIR, f), 'utf8').catch(() => 'null')) ?? pad;
 const TIPOS = ['inat', 'jabot', 'gbif', 'splink', 'sibbr'], fonteDe = r => r.via || r.src, achatar = raw => TIPOS.flatMap(t => raw?.[t] || []);
-const camposLinhagem = j => [j.kingdom || '', j.phylum || '', j.class || '', j.order || '', j.family || ''];
 const matchOk = j => j && j.matchType && j.matchType !== 'NONE' && (j.confidence == null || j.confidence >= 90);
-async function resolverLinhagem(nome) { // GBIF Backbone: primeiro com a dica kingdom=Fungi; sem ela revela o que não é Fungi (Myxomycetes, Oomycota)
+const dadosGbif = (j, nome) => ({ a: j.synonym ? (j.species || j.canonicalName || nome) : nome, kg: j.kingdom || '', ph: j.phylum || '', cl: j.class || '', od: j.order || '', fm: j.family || '' });
+async function consultarGbif(nome) { // GBIF Backbone: primeiro com a dica kingdom=Fungi; sem ela revela o que não é Fungi (Myxomycetes, Oomycota)
   const b = 'https://api.gbif.org/v1/species/match?strict=false&name=' + encodeURIComponent(nome);
-  let j = await gj(b + '&kingdom=Fungi'); if (matchOk(j) && j.kingdom === 'Fungi') return camposLinhagem(j);
-  j = await gj(b); return matchOk(j) ? camposLinhagem(j) : [];
+  let j = await gj(b + '&kingdom=Fungi'); if (matchOk(j) && j.kingdom === 'Fungi') return dadosGbif(j, nome);
+  j = await gj(b); return matchOk(j) ? dadosGbif(j, nome) : null;
 }
-async function atualizarTaxonomia(nomes) { // formato do painel: data/taxonomia.json { taxa: { chave: [reino, filo, classe, ordem, família] } }
-  const ant = await lerJ('taxonomia.json', { taxa: {} }), taxa = {};
-  for (const [k, v] of Object.entries(ant.taxa || {})) if (nomes.has(k)) taxa[k] = v;
-  const faltam = [...nomes].filter(([k]) => !(k in taxa)).slice(0, 25000); let i = 0, falhas = 0, novos = 0;
-  await Promise.all(Array.from({ length: 6 }, async () => { while (i < faltam.length && falhas < 60) { const [k, nome] = faltam[i++]; try { taxa[k] = await resolverLinhagem(nome); novos++; falhas = 0; } catch { falhas++; } } }));
-  const final = {}; for (const k of Object.keys(taxa).sort()) final[k] = taxa[k];
-  await fs.writeFile(path.join(DIR, 'taxonomia.json'), JSON.stringify({ source: 'GBIF Backbone (species/match)', generated: new Date().toISOString(), fields: ['kingdom', 'phylum', 'class', 'order', 'family'], taxa: final }));
-  console.log(`Taxonomia: ${Object.keys(final).length} nomes (${novos} novos; faltam ${nomes.size - Object.keys(final).length}).`);
-  return { ok: falhas < 60, total: Object.keys(final).length, novos };
+async function atualizarTaxonomia(nomes) { // data/taxonomia.json: { taxa: { chave: [reino, filo, classe, ordem, família] } } + base (resposta do GBIF, para reclassificar sem consultar de novo)
+  const [OT, outline, corr, ant] = await Promise.all([lerJ('outline-taxa.json', null), lerJ('outline-fungi.json', null), lerJ('taxonomia-correcoes.json', {}), lerJ('taxonomia.json', {})]);
+  if (!OT) console.log('::warning::data/outline-taxa.json ausente: família só pelo GBIF (rode scripts/importar-outline.mjs)');
+  const mapa = outline ? mapaOrdens(outline) : {}, base = {};
+  for (const [k, v] of Object.entries(ant.base || {})) if (nomes.has(k)) base[k] = v;
+  const faltam = [...nomes].filter(([k]) => !(k in base)).slice(0, 25000); let i = 0, falhas = 0, novos = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => { while (i < faltam.length && falhas < 60) { const [k, nome] = faltam[i++]; try { const d = await consultarGbif(nome); base[k] = d ? [d.a, d.kg, d.ph, d.cl, d.od, d.fm] : null; novos++; falhas = 0; } catch { falhas++; } } }));
+  const taxa = {}, aud = { gbifOutline: [], generos: {}, ordens: {}, fora: new Set() };
+  for (const k of Object.keys(base).sort()) { const v = base[k], b = v && { a: v[0], kg: v[1], ph: v[2], cl: v[3], od: v[4], fm: v[5] }, L = linhagem(b, OT, mapa, corr, k); taxa[k] = L;
+    if (b && L[0] === 'Fungi') { const gen = k.split(' ')[0]; (aud.generos[gen] ??= new Set()).add(L[4]); (aud.ordens[L[4]] ??= new Set()).add(L[3]); if (L[3] && !mapa[L[3]]) aud.fora.add(L[3]);
+      if (b.fm && L[4] && b.fm !== L[4] && aud.gbifOutline.length < 500) aud.gbifOutline.push({ nome: k, gbif: { ordem: b.od, familia: b.fm }, final: { ordem: L[3], familia: L[4] } }); } }
+  const mais = o => Object.fromEntries(Object.entries(o).filter(([, s]) => s.size > 1).map(([n, s]) => [n, [...s]]));
+  await fs.writeFile(path.join(DIR, 'taxonomia.json'), JSON.stringify({ source: 'GBIF Backbone (species/match) + Outline of Fungi', generated: new Date().toISOString(), outline: outline?.consultadoEm || '', fields: ['kingdom', 'phylum', 'class', 'order', 'family'], taxa, base }));
+  await fs.writeFile(path.join(DIR, 'auditoria-taxonomia.json'), JSON.stringify({ note: 'Gerado pela rotina semanal. Para corrigir, use data/taxonomia-correcoes.json: { "nomes": { "nome em minúsculas": {"familia","ordem","classe","filo"} }, "generos": { "Gênero": {...} }, "familias": { "Família": {...} } }.', familiaDiferenteDoGbif: aud.gbifOutline, generosComMaisDeUmaFamilia: mais(aud.generos), familiasComMaisDeUmaOrdem: mais(aud.ordens), ordensForaDoOutline: [...aud.fora].sort() }, null, 1));
+  console.log(`Taxonomia: ${Object.keys(taxa).length} nomes (${novos} consultados agora; faltam ${nomes.size - Object.keys(base).length}).`);
+  return { ok: falhas < 60, total: Object.keys(taxa).length, novos };
 }
 async function main() {
   await fs.mkdir(UFDIR, { recursive: true }); await limites();
