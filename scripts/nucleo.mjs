@@ -33,7 +33,14 @@ export function aplicarOutline(t, mapa, corr = {}) {
 }
 // ponto-em-polígono (x = longitude, y = latitude; anel = lista de [lng, lat])
 export const dentro = (x, y, an) => { let d = false; for (let i = 0, j = an.length - 1; i < an.length; j = i++) if ((an[i][1] > y) !== (an[j][1] > y) && x < (an[j][0] - an[i][0]) * (y - an[i][1]) / (an[j][1] - an[i][1]) + an[i][0]) d = !d; return d; };
-export const ufDeEm = (poli, lat, lng) => { if (lat == null || lng == null) return null; for (const f of poli) for (const p of f.ps) if (dentro(lng, lat, p[0]) && !p.slice(1).some(h => dentro(lng, lat, h))) return f.uf; return null; };
+// ilhas e arquipélagos fora do contorno simplificado das UFs: [lng mín, lat mín, lng máx, lat máx]. A mesma lista está no index.html (ISLANDS); o teste confere.
+export const ILHAS = [
+  { n: 'Trindade e Martim Vaz', uf: 'ES', b: [-29.5, -20.65, -28.7, -20.35] }, { n: 'Fernando de Noronha', uf: 'PE', b: [-32.6, -4.0, -32.3, -3.7] },
+  { n: 'Atol das Rocas', uf: 'RN', b: [-33.95, -3.95, -33.7, -3.78] }, { n: 'Arquipélago de São Pedro e São Paulo', uf: 'PE', b: [-29.45, -1.0, -29.25, -0.85] },
+  { n: 'Arquipélago de Abrolhos', uf: 'BA', b: [-39.1, -18.1, -38.6, -17.8] }, { n: 'Ilha de Alcatrazes', uf: 'SP', b: [-45.75, -24.15, -45.63, -24.05] },
+  { n: 'Ilha da Queimada Grande', uf: 'SP', b: [-46.72, -24.53, -46.62, -24.44] }];
+export const ilhaEm = (lat, lng) => ILHAS.find(i => lng >= i.b[0] && lng <= i.b[2] && lat >= i.b[1] && lat <= i.b[3]) || null;
+export const ufDeEm = (poli, lat, lng) => { if (lat == null || lng == null) return null; for (const f of poli) for (const p of f.ps) if (dentro(lng, lat, p[0]) && !p.slice(1).some(h => dentro(lng, lat, h))) return f.uf; return ilhaEm(lat, lng)?.uf || null; };
 // contornos das UFs de data/ufs.json → { uf, ps, c: [lat, lng] do centro do retângulo }
 export const poligonosDe = j => j.features.map(f => { const pts = f.polygons.flatMap(p => p[0]), la = pts.map(p => p[1]), lo = pts.map(p => p[0]); return { uf: f.id, ps: f.polygons, c: [(Math.min(...la) + Math.max(...la)) / 2, (Math.min(...lo) + Math.max(...lo)) / 2] }; });
 /* Linhagem [reino, filo, classe, ordem, família] de um nome, a partir do que o GBIF devolveu (b) e do Outline of Fungi.
