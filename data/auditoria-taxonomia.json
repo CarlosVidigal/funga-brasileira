@@ -2,6 +2,17 @@
  "note": "Gerado pela rotina semanal. Para corrigir, use data/taxonomia-correcoes.json: { \"nomes\": { \"nome em minúsculas\": {\"familia\",\"ordem\",\"classe\",\"filo\"} }, \"generos\": { \"Gênero\": {...} }, \"familias\": { \"Família\": {...} } }.",
  "familiaDiferenteDoGbif": [
   {
+   "nome": "abrachium",
+   "gbif": {
+    "ordem": "Phallales",
+    "familia": "Phallaceae"
+   },
+   "final": {
+    "ordem": "Phallales",
+    "familia": "Clathraceae"
+   }
+  },
+  {
    "nome": "abrachium floriforme",
    "gbif": {
     "ordem": "Phallales",
@@ -24,7 +35,84 @@
    }
   },
   {
+   "nome": "abrothallus hypotrachynae",
+   "gbif": {
+    "ordem": "Abrothallales",
+    "familia": "Abrothallaceae"
+   },
+   "final": {
+    "ordem": "Abrothallales",
+    "familia": "Lichenoconiaceae"
+   }
+  },
+  {
+   "nome": "absidia blakesleeana",
+   "gbif": {
+    "ordem": "Mucorales",
+    "familia": "Lichtheimiaceae"
+   },
+   "final": {
+    "ordem": "Mucorales",
+    "familia": "Cunninghamellaceae"
+   }
+  },
+  {
+   "nome": "absidia blakesliana",
+   "gbif": {
+    "ordem": "Mucorales",
+    "familia": "Lichtheimiaceae"
+   },
+   "final": {
+    "ordem": "Mucorales",
+    "familia": "Cunninghamellaceae"
+   }
+  },
+  {
+   "nome": "absidia blakesluana",
+   "gbif": {
+    "ordem": "Mucorales",
+    "familia": "Lichtheimiaceae"
+   },
+   "final": {
+    "ordem": "Mucorales",
+    "familia": "Cunninghamellaceae"
+   }
+  },
+  {
+   "nome": "absidia cokymbifeka",
+   "gbif": {
+    "ordem": "Mucorales",
+    "familia": "Lichtheimiaceae"
+   },
+   "final": {
+    "ordem": "Mucorales",
+    "familia": "Cunninghamellaceae"
+   }
+  },
+  {
    "nome": "absidia corymbifera",
+   "gbif": {
+    "ordem": "Mucorales",
+    "familia": "Lichtheimiaceae"
+   },
+   "final": {
+    "ordem": "Mucorales",
+    "familia": "Cunninghamellaceae"
+   }
+  },
+  {
+   "nome": "absidia corynobifera",
+   "gbif": {
+    "ordem": "Mucorales",
+    "familia": "Lichtheimiaceae"
+   },
+   "final": {
+    "ordem": "Mucorales",
+    "familia": "Cunninghamellaceae"
+   }
+  },
+  {
+   "nome": "absidia hyalospora",
    "gbif": {
     "ordem": "Mucorales",
     "familia": "Lichtheimiaceae"
@@ -79,6 +167,17 @@
    }
   },
   {
+   "nome": "acanthothecis africana",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
    "nome": "acanthothecis bicellulata",
    "gbif": {
     "ordem": "Ostropales",
@@ -91,6 +190,28 @@
   },
   {
    "nome": "acanthothecis caesiocarnea",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
+   "nome": "acanthothecis corcovadensis",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
+   "nome": "acanthothecis dialeuca",
    "gbif": {
     "ordem": "Ostropales",
     "familia": "Graphidaceae"
@@ -123,6 +244,17 @@
    }
   },
   {
+   "nome": "acanthothecis kalbii",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
    "nome": "acanthothecis latispora",
    "gbif": {
     "ordem": "Ostropales",
@@ -145,7 +277,29 @@
    }
   },
   {
+   "nome": "acanthothecis megalospora",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
    "nome": "acanthothecis mosquitensis",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
+   "nome": "acanthothecis normuralis",
    "gbif": {
     "ordem": "Ostropales",
     "familia": "Graphidaceae"
@@ -167,7 +321,62 @@
    }
   },
   {
+   "nome": "acanthothecis pruinocarpa",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
+   "nome": "acanthothecis psoromica",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
    "nome": "acanthothecis roseola",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
+   "nome": "acanthothecis sarcographoides",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
+   "nome": "acanthothecis subabaphoides",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
+   "nome": "acanthothecis subfarinosa",
    "gbif": {
     "ordem": "Ostropales",
     "familia": "Graphidaceae"
@@ -211,6 +420,28 @@
    }
   },
   {
+   "nome": "acanthotrema minus",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
+   "nome": "acarella",
+   "gbif": {
+    "ordem": "Asterinales",
+    "familia": "Asterinaceae"
+   },
+   "final": {
+    "ordem": "",
+    "familia": "Vizellaceae"
+   }
+  },
+  {
    "nome": "acarella pernambucensis",
    "gbif": {
     "ordem": "Asterinales",
@@ -233,7 +464,40 @@
    }
   },
   {
+   "nome": "acervus flavidus",
+   "gbif": {
+    "ordem": "Pezizales",
+    "familia": "Pyronemataceae"
+   },
+   "final": {
+    "ordem": "Pezizales",
+    "familia": "Otideaceae"
+   }
+  },
+  {
+   "nome": "achrotelium lucumae",
+   "gbif": {
+    "ordem": "Pucciniales",
+    "familia": "Chaconiaceae"
+   },
+   "final": {
+    "ordem": "Pucciniales",
+    "familia": "Zaghouaniaceae"
+   }
+  },
+  {
    "nome": "acremoniopsis",
+   "gbif": {
+    "ordem": "Hypocreales",
+    "familia": "Nectriaceae"
+   },
+   "final": {
+    "ordem": "Hypocreales",
+    "familia": "Acremoniopsidaceae"
+   }
+  },
+  {
+   "nome": "acremoniopsis suttoniae",
    "gbif": {
     "ordem": "Hypocreales",
     "familia": "Nectriaceae"
@@ -255,10 +519,43 @@
    }
   },
   {
+   "nome": "acremonium bacilluporum",
+   "gbif": {
+    "ordem": "Hypocreales",
+    "familia": "Sarocladiaceae"
+   },
+   "final": {
+    "ordem": "Hypocreales",
+    "familia": "Bionectriaceae"
+   }
+  },
+  {
    "nome": "acremonium curvulum",
    "gbif": {
     "ordem": "Hypocreales",
     "familia": "Hypocreaceae"
+   },
+   "final": {
+    "ordem": "Hypocreales",
+    "familia": "Bionectriaceae"
+   }
+  },
+  {
+   "nome": "acremonium falciforme",
+   "gbif": {
+    "ordem": "Hypocreales",
+    "familia": "Nectriaceae"
+   },
+   "final": {
+    "ordem": "Hypocreales",
+    "familia": "Bionectriaceae"
+   }
+  },
+  {
+   "nome": "acremonium furcartum",
+   "gbif": {
+    "ordem": "Glomerellales",
+    "familia": "Plectosphaerellaceae"
    },
    "final": {
     "ordem": "Hypocreales",
@@ -310,6 +607,17 @@
    }
   },
   {
+   "nome": "acrodictys globosa",
+   "gbif": {
+    "ordem": "",
+    "familia": "Junewangiaceae"
+   },
+   "final": {
+    "ordem": "",
+    "familia": "Acrodictyaceae"
+   }
+  },
+  {
    "nome": "acrospermum candidum",
    "gbif": {
     "ordem": "Ostropales",
@@ -343,6 +651,17 @@
    }
   },
   {
+   "nome": "aegerita",
+   "gbif": {
+    "ordem": "Polyporales",
+    "familia": "Meruliaceae"
+   },
+   "final": {
+    "ordem": "Agaricales",
+    "familia": "Phyllotopsidaceae"
+   }
+  },
+  {
    "nome": "aegerita candida",
    "gbif": {
     "ordem": "Polyporales",
@@ -365,14 +684,25 @@
    }
   },
   {
-   "nome": "aegerita webberi",
+   "nome": "agaricus melleus",
    "gbif": {
-    "ordem": "Polyporales",
-    "familia": "Meruliaceae"
+    "ordem": "Agaricales",
+    "familia": "Physalacriaceae"
    },
    "final": {
     "ordem": "Agaricales",
-    "familia": "Phyllotopsidaceae"
+    "familia": "Agaricaceae"
+   }
+  },
+  {
+   "nome": "aggregatorygma submuriforme",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
    }
   },
   {
@@ -464,7 +794,29 @@
    }
   },
   {
+   "nome": "amauroderma corneri",
+   "gbif": {
+    "ordem": "Polyporales",
+    "familia": "Ganodermataceae"
+   },
+   "final": {
+    "ordem": "Polyporales",
+    "familia": "Polyporaceae"
+   }
+  },
+  {
    "nome": "amauroderma intermedium",
+   "gbif": {
+    "ordem": "Polyporales",
+    "familia": "Ganodermataceae"
+   },
+   "final": {
+    "ordem": "Polyporales",
+    "familia": "Polyporaceae"
+   }
+  },
+  {
+   "nome": "amauroderma ovisporum",
    "gbif": {
     "ordem": "Polyporales",
     "familia": "Ganodermataceae"
@@ -552,6 +904,17 @@
    }
   },
   {
+   "nome": "ampliotrema auratum",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
    "nome": "ampliotrema lepadinoides",
    "gbif": {
     "ordem": "Ostropales",
@@ -596,7 +959,29 @@
    }
   },
   {
+   "nome": "amylonotus africanus",
+   "gbif": {
+    "ordem": "Russulales",
+    "familia": "Bondarzewiaceae"
+   },
+   "final": {
+    "ordem": "Russulales",
+    "familia": "Auriscalpiaceae"
+   }
+  },
+  {
    "nome": "amyloporia",
+   "gbif": {
+    "ordem": "Polyporales",
+    "familia": "Fomitopsidaceae"
+   },
+   "final": {
+    "ordem": "Polyporales",
+    "familia": "Adustoporiaceae"
+   }
+  },
+  {
+   "nome": "amyloporia sinuosa",
    "gbif": {
     "ordem": "Polyporales",
     "familia": "Fomitopsidaceae"
@@ -651,6 +1036,17 @@
    }
   },
   {
+   "nome": "anthostoma formosum",
+   "gbif": {
+    "ordem": "Xylariales",
+    "familia": "Lopadostomataceae"
+   },
+   "final": {
+    "ordem": "Xylariales",
+    "familia": "Diatrypaceae"
+   }
+  },
+  {
    "nome": "anthostoma polynesia",
    "gbif": {
     "ordem": "Xylariales",
@@ -659,6 +1055,28 @@
    "final": {
     "ordem": "Xylariales",
     "familia": "Diatrypaceae"
+   }
+  },
+  {
+   "nome": "anthostoma punctulatum",
+   "gbif": {
+    "ordem": "Xylariales",
+    "familia": "Xylariaceae"
+   },
+   "final": {
+    "ordem": "Xylariales",
+    "familia": "Diatrypaceae"
+   }
+  },
+  {
+   "nome": "antrodiella brasiliensis",
+   "gbif": {
+    "ordem": "Polyporales",
+    "familia": "Irpicaceae"
+   },
+   "final": {
+    "ordem": "Polyporales",
+    "familia": "Steccherinaceae"
    }
   },
   {
@@ -692,6 +1110,17 @@
    "final": {
     "ordem": "Pleosporales",
     "familia": "Phaeosphaeriaceae"
+   }
+  },
+  {
+   "nome": "apiosordaria nigeriensis",
+   "gbif": {
+    "ordem": "Sordariales",
+    "familia": "Lasiosphaeriaceae"
+   },
+   "final": {
+    "ordem": "Sordariales",
+    "familia": "Schizotheciaceae"
    }
   },
   {
@@ -816,7 +1245,7 @@
    }
   },
   {
-   "nome": "arrhenia cupuliformis",
+   "nome": "arrhenia epichysium",
    "gbif": {
     "ordem": "Agaricales",
     "familia": "Hygrophoraceae"
@@ -827,7 +1256,7 @@
    }
   },
   {
-   "nome": "arrhenia epichysium",
+   "nome": "arrhenia retiruga",
    "gbif": {
     "ordem": "Agaricales",
     "familia": "Hygrophoraceae"
@@ -835,6 +1264,17 @@
    "final": {
     "ordem": "Agaricales",
     "familia": "Lichenomphaliaceae"
+   }
+  },
+  {
+   "nome": "arthonia epidendri",
+   "gbif": {
+    "ordem": "Hypocreales",
+    "familia": "Clavicipitaceae"
+   },
+   "final": {
+    "ordem": "Arthoniales",
+    "familia": "Arthoniaceae"
    }
   },
   {
@@ -882,6 +1322,17 @@
    }
   },
   {
+   "nome": "articulospora tetracladia",
+   "gbif": {
+    "ordem": "Helotiales",
+    "familia": "Helotiaceae"
+   },
+   "final": {
+    "ordem": "Helotiales",
+    "familia": "Discinellaceae"
+   }
+  },
+  {
    "nome": "aschersonia basicystis",
    "gbif": {
     "ordem": "Polyporales",
@@ -893,7 +1344,7 @@
    }
   },
   {
-   "nome": "aschersonia marginata",
+   "nome": "aschersonia basycystis",
    "gbif": {
     "ordem": "Polyporales",
     "familia": "Steccherinaceae"
@@ -901,6 +1352,28 @@
    "final": {
     "ordem": "Hypocreales",
     "familia": "Clavicipitaceae"
+   }
+  },
+  {
+   "nome": "aschersonia tahitensis",
+   "gbif": {
+    "ordem": "Polyporales",
+    "familia": "Steccherinaceae"
+   },
+   "final": {
+    "ordem": "Hypocreales",
+    "familia": "Clavicipitaceae"
+   }
+  },
+  {
+   "nome": "ascoporia rufa",
+   "gbif": {
+    "ordem": "Xylariales",
+    "familia": "Hypoxylaceae"
+   },
+   "final": {
+    "ordem": "",
+    "familia": "Ascoporiaceae"
    }
   },
   {
@@ -1025,7 +1498,7 @@
    }
   },
   {
-   "nome": "aspergillus catarinensis",
+   "nome": "aspergillus capibarensis",
    "gbif": {
     "ordem": "Eurotiales",
     "familia": "Trichocomaceae"
@@ -1058,28 +1531,6 @@
    }
   },
   {
-   "nome": "aspergillus lateritius",
-   "gbif": {
-    "ordem": "Eurotiales",
-    "familia": "Trichocomaceae"
-   },
-   "final": {
-    "ordem": "Eurotiales",
-    "familia": "Aspergillaceae"
-   }
-  },
-  {
-   "nome": "aspergillus luteo-virescens",
-   "gbif": {
-    "ordem": "Eurotiales",
-    "familia": "Trichocomaceae"
-   },
-   "final": {
-    "ordem": "Eurotiales",
-    "familia": "Aspergillaceae"
-   }
-  },
-  {
    "nome": "aspergillus luteovirescens",
    "gbif": {
     "ordem": "Eurotiales",
@@ -1102,7 +1553,40 @@
    }
   },
   {
+   "nome": "aspergillus mutans",
+   "gbif": {
+    "ordem": "Eurotiales",
+    "familia": "Trichocomaceae"
+   },
+   "final": {
+    "ordem": "Eurotiales",
+    "familia": "Aspergillaceae"
+   }
+  },
+  {
+   "nome": "aspergillus sedimenticola",
+   "gbif": {
+    "ordem": "Eurotiales",
+    "familia": "Trichocomaceae"
+   },
+   "final": {
+    "ordem": "Eurotiales",
+    "familia": "Aspergillaceae"
+   }
+  },
+  {
    "nome": "aspergillus sulphureus",
+   "gbif": {
+    "ordem": "Eurotiales",
+    "familia": "Trichocomaceae"
+   },
+   "final": {
+    "ordem": "Eurotiales",
+    "familia": "Aspergillaceae"
+   }
+  },
+  {
+   "nome": "aspergillus terrus",
    "gbif": {
     "ordem": "Eurotiales",
     "familia": "Trichocomaceae"
@@ -1146,6 +1630,28 @@
    }
   },
   {
+   "nome": "asterina puiggarii",
+   "gbif": {
+    "ordem": "Microthyriales",
+    "familia": "Microthyriaceae"
+   },
+   "final": {
+    "ordem": "Asterinales",
+    "familia": "Asterinaceae"
+   }
+  },
+  {
+   "nome": "asterinella",
+   "gbif": {
+    "ordem": "Microthyriales",
+    "familia": "Microthyriaceae"
+   },
+   "final": {
+    "ordem": "Asterinales",
+    "familia": "Asterinaceae"
+   }
+  },
+  {
    "nome": "asterinella brasiliensis",
    "gbif": {
     "ordem": "Microthyriales",
@@ -1158,17 +1664,6 @@
   },
   {
    "nome": "asterinella caaguazensis",
-   "gbif": {
-    "ordem": "Microthyriales",
-    "familia": "Microthyriaceae"
-   },
-   "final": {
-    "ordem": "Asterinales",
-    "familia": "Asterinaceae"
-   }
-  },
-  {
-   "nome": "asterinella caaguazuensis",
    "gbif": {
     "ordem": "Microthyriales",
     "familia": "Microthyriaceae"
@@ -1201,7 +1696,7 @@
    }
   },
   {
-   "nome": "asterinella phoradendri",
+   "nome": "asterinella puiggarii",
    "gbif": {
     "ordem": "Microthyriales",
     "familia": "Microthyriaceae"
@@ -1212,14 +1707,14 @@
    }
   },
   {
-   "nome": "asterinella puiggarii",
+   "nome": "asteristion",
    "gbif": {
-    "ordem": "Microthyriales",
-    "familia": "Microthyriaceae"
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
    },
    "final": {
-    "ordem": "Asterinales",
-    "familia": "Asterinaceae"
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
    }
   },
   {
@@ -1234,14 +1729,14 @@
    }
   },
   {
-   "nome": "asteronia lauraceae",
+   "nome": "asteristion platycarpum",
    "gbif": {
-    "ordem": "Microthyriales",
-    "familia": "Microthyriaceae"
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
    },
    "final": {
-    "ordem": "",
-    "familia": "Perisporiopsidaceae"
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
    }
   },
   {
@@ -1253,17 +1748,6 @@
    "final": {
     "ordem": "",
     "familia": "Perisporiopsidaceae"
-   }
-  },
-  {
-   "nome": "asterophlyctis sarcoptoides",
-   "gbif": {
-    "ordem": "Chytridiales",
-    "familia": "Endochytriaceae"
-   },
-   "final": {
-    "ordem": "Chytridiales",
-    "familia": "Asterophlyctaceae"
    }
   },
   {
@@ -1290,6 +1774,17 @@
   },
   {
    "nome": "astrochapsa calathiformis",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "astrochapsa graphidioides",
    "gbif": {
     "ordem": "Ostropales",
     "familia": "Graphidaceae"
@@ -1333,6 +1828,17 @@
    }
   },
   {
+   "nome": "astrochapsa submuralis",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
    "nome": "astrochapsa zahlbruckneri",
    "gbif": {
     "ordem": "Ostropales",
@@ -1341,6 +1847,17 @@
    "final": {
     "ordem": "Graphidales",
     "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "astrocystis sublimata",
+   "gbif": {
+    "ordem": "Xylariales",
+    "familia": "Hypoxylaceae"
+   },
+   "final": {
+    "ordem": "Xylariales",
+    "familia": "Xylariaceae"
    }
   },
   {
@@ -1359,17 +1876,6 @@
    "gbif": {
     "ordem": "Pleosporales",
     "familia": "Aigialaceae"
-   },
-   "final": {
-    "ordem": "Pleosporales",
-    "familia": "Astrosphaeriellaceae"
-   }
-  },
-  {
-   "nome": "astrosphaeriella samuelsii",
-   "gbif": {
-    "ordem": "Pleosporales",
-    "familia": "Melanommataceae"
    },
    "final": {
     "ordem": "Pleosporales",
@@ -1411,6 +1917,17 @@
   },
   {
    "nome": "atractiella",
+   "gbif": {
+    "ordem": "Atractiellales",
+    "familia": "Phleogenaceae"
+   },
+   "final": {
+    "ordem": "Atractiellales",
+    "familia": "Hoehnelomycetaceae"
+   }
+  },
+  {
+   "nome": "atractiella delectans",
    "gbif": {
     "ordem": "Atractiellales",
     "familia": "Phleogenaceae"
@@ -1597,6 +2114,17 @@
    }
   },
   {
+   "nome": "bacidia olivaceorufa",
+   "gbif": {
+    "ordem": "Lecanorales",
+    "familia": "Byssolomataceae"
+   },
+   "final": {
+    "ordem": "Lecanorales",
+    "familia": "Ramalinaceae"
+   }
+  },
+  {
    "nome": "bacidia psychotriae",
    "gbif": {
     "ordem": "Lecanorales",
@@ -1674,17 +2202,6 @@
    }
   },
   {
-   "nome": "baeospora mundula",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Marasmiaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Cyphellaceae"
-   }
-  },
-  {
    "nome": "baeospora myosura",
    "gbif": {
     "ordem": "Agaricales",
@@ -1696,10 +2213,10 @@
    }
   },
   {
-   "nome": "bagnisiella alibertiae",
+   "nome": "bagnisiella australis",
    "gbif": {
-    "ordem": "Phyllachorales",
-    "familia": "Phyllachoraceae"
+    "ordem": "Dothideales",
+    "familia": "Dothideaceae"
    },
    "final": {
     "ordem": "Botryosphaeriales",
@@ -1828,6 +2345,17 @@
    }
   },
   {
+   "nome": "bapalmuia verrucosa",
+   "gbif": {
+    "ordem": "Lecanorales",
+    "familia": "Byssolomataceae"
+   },
+   "final": {
+    "ordem": "Lecanorales",
+    "familia": "Pilocarpaceae"
+   }
+  },
+  {
    "nome": "bartalinia pondoensis",
    "gbif": {
     "ordem": "Amphisphaeriales",
@@ -1894,6 +2422,17 @@
    }
   },
   {
+   "nome": "belonidium macroascum",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Phaneromycetaceae"
+   },
+   "final": {
+    "ordem": "Helotiales",
+    "familia": "Lachnaceae"
+   }
+  },
+  {
    "nome": "belonium blumenaviensis",
    "gbif": {
     "ordem": "Helotiales",
@@ -1927,7 +2466,29 @@
    }
   },
   {
+   "nome": "beltraniella amoena",
+   "gbif": {
+    "ordem": "Amphisphaeriales",
+    "familia": "Amphisphaeriaceae"
+   },
+   "final": {
+    "ordem": "Amphisphaeriales",
+    "familia": "Beltraniaceae"
+   }
+  },
+  {
    "nome": "beltraniella botryospora",
+   "gbif": {
+    "ordem": "Amphisphaeriales",
+    "familia": "Amphisphaeriaceae"
+   },
+   "final": {
+    "ordem": "Amphisphaeriales",
+    "familia": "Beltraniaceae"
+   }
+  },
+  {
+   "nome": "beltraniella endiandrae",
    "gbif": {
     "ordem": "Amphisphaeriales",
     "familia": "Amphisphaeriaceae"
@@ -1961,6 +2522,17 @@
   },
   {
    "nome": "beltraniella japonica",
+   "gbif": {
+    "ordem": "Amphisphaeriales",
+    "familia": "Amphisphaeriaceae"
+   },
+   "final": {
+    "ordem": "Amphisphaeriales",
+    "familia": "Beltraniaceae"
+   }
+  },
+  {
+   "nome": "beltraniella milanezii",
    "gbif": {
     "ordem": "Amphisphaeriales",
     "familia": "Amphisphaeriaceae"
@@ -2015,17 +2587,6 @@
    }
   },
   {
-   "nome": "blastospora juruensis",
-   "gbif": {
-    "ordem": "Pucciniales",
-    "familia": "Mikronegeriaceae"
-   },
-   "final": {
-    "ordem": "Pucciniales",
-    "familia": "Zaghouaniaceae"
-   }
-  },
-  {
    "nome": "blumenavia",
    "gbif": {
     "ordem": "Phallales",
@@ -2038,6 +2599,17 @@
   },
   {
    "nome": "blumenavia angolensis",
+   "gbif": {
+    "ordem": "Phallales",
+    "familia": "Phallaceae"
+   },
+   "final": {
+    "ordem": "Phallales",
+    "familia": "Clathraceae"
+   }
+  },
+  {
+   "nome": "blumenavia baturitensis",
    "gbif": {
     "ordem": "Phallales",
     "familia": "Phallaceae"
@@ -2071,6 +2643,17 @@
   },
   {
    "nome": "boletus americanus",
+   "gbif": {
+    "ordem": "Boletales",
+    "familia": "Suillaceae"
+   },
+   "final": {
+    "ordem": "Boletales",
+    "familia": "Boletaceae"
+   }
+  },
+  {
+   "nome": "boletus granulatus",
    "gbif": {
     "ordem": "Boletales",
     "familia": "Suillaceae"
@@ -2136,6 +2719,17 @@
    }
   },
   {
+   "nome": "botryosphaeria juglandis",
+   "gbif": {
+    "ordem": "Pleosporales",
+    "familia": "Didymellaceae"
+   },
+   "final": {
+    "ordem": "Botryosphaeriales",
+    "familia": "Botryosphaeriaceae"
+   }
+  },
+  {
    "nome": "botryosphaeria philoprina",
    "gbif": {
     "ordem": "Botryosphaeriales",
@@ -2147,6 +2741,28 @@
    }
   },
   {
+   "nome": "boubovia",
+   "gbif": {
+    "ordem": "Pezizales",
+    "familia": "Pyronemataceae"
+   },
+   "final": {
+    "ordem": "Pezizales",
+    "familia": "Coprotaceae"
+   }
+  },
+  {
+   "nome": "brasilicia",
+   "gbif": {
+    "ordem": "Lecanorales",
+    "familia": "Byssolomataceae"
+   },
+   "final": {
+    "ordem": "Lecanorales",
+    "familia": "Pilocarpaceae"
+   }
+  },
+  {
    "nome": "brasilicia brasiliensis",
    "gbif": {
     "ordem": "Lecanorales",
@@ -2155,6 +2771,28 @@
    "final": {
     "ordem": "Lecanorales",
     "familia": "Pilocarpaceae"
+   }
+  },
+  {
+   "nome": "brettanomyces abstinens",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Pichiales",
+    "familia": "Pichiaceae"
+   }
+  },
+  {
+   "nome": "brettanomyces bruxelleusis",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Pichiales",
+    "familia": "Pichiaceae"
    }
   },
   {
@@ -2184,6 +2822,28 @@
    "gbif": {
     "ordem": "Amphisphaeriales",
     "familia": "Bartaliniaceae"
+   },
+   "final": {
+    "ordem": "Amphisphaeriales",
+    "familia": "Sporocadaceae"
+   }
+  },
+  {
+   "nome": "broomella annulata",
+   "gbif": {
+    "ordem": "Amphisphaeriales",
+    "familia": "Bartaliniaceae"
+   },
+   "final": {
+    "ordem": "Amphisphaeriales",
+    "familia": "Sporocadaceae"
+   }
+  },
+  {
+   "nome": "broomella munkii",
+   "gbif": {
+    "ordem": "Venturiales",
+    "familia": "Venturiaceae"
    },
    "final": {
     "ordem": "Amphisphaeriales",
@@ -2221,6 +2881,28 @@
    "final": {
     "ordem": "Agaricales",
     "familia": "Campanellaceae"
+   }
+  },
+  {
+   "nome": "brunneodinemasporium",
+   "gbif": {
+    "ordem": "Chaetothyriales",
+    "familia": "Chaetothyriaceae"
+   },
+   "final": {
+    "ordem": "Chaetosphaeriales",
+    "familia": "Chaetosphaeriaceae"
+   }
+  },
+  {
+   "nome": "brunneodinemasporium speciosum",
+   "gbif": {
+    "ordem": "Chaetothyriales",
+    "familia": "Chaetothyriaceae"
+   },
+   "final": {
+    "ordem": "Chaetosphaeriales",
+    "familia": "Chaetosphaeriaceae"
    }
   },
   {
@@ -2290,6 +2972,17 @@
    }
   },
   {
+   "nome": "byssolecania deplanata",
+   "gbif": {
+    "ordem": "Lecanorales",
+    "familia": "Byssolomataceae"
+   },
+   "final": {
+    "ordem": "Lecanorales",
+    "familia": "Pilocarpaceae"
+   }
+  },
+  {
    "nome": "byssolecania fumosonigricans",
    "gbif": {
     "ordem": "Lecanorales",
@@ -2302,6 +2995,17 @@
   },
   {
    "nome": "byssolecania hymenocarpa",
+   "gbif": {
+    "ordem": "Lecanorales",
+    "familia": "Byssolomataceae"
+   },
+   "final": {
+    "ordem": "Lecanorales",
+    "familia": "Pilocarpaceae"
+   }
+  },
+  {
+   "nome": "byssolecania nigra",
    "gbif": {
     "ordem": "Lecanorales",
     "familia": "Byssolomataceae"
@@ -2521,6 +3225,17 @@
    }
   },
   {
+   "nome": "byssoloma multipunctatum",
+   "gbif": {
+    "ordem": "Lecanorales",
+    "familia": "Byssolomataceae"
+   },
+   "final": {
+    "ordem": "Lecanorales",
+    "familia": "Pilocarpaceae"
+   }
+  },
+  {
    "nome": "byssoloma polychromum",
    "gbif": {
     "ordem": "Lecanorales",
@@ -2576,6 +3291,17 @@
    }
   },
   {
+   "nome": "byssoloma subundulatum",
+   "gbif": {
+    "ordem": "Lecanorales",
+    "familia": "Byssolomataceae"
+   },
+   "final": {
+    "ordem": "Lecanorales",
+    "familia": "Pilocarpaceae"
+   }
+  },
+  {
    "nome": "byssoloma syzygii",
    "gbif": {
     "ordem": "Lecanorales",
@@ -2588,6 +3314,17 @@
   },
   {
    "nome": "byssoloma tricholomum",
+   "gbif": {
+    "ordem": "Lecanorales",
+    "familia": "Byssolomataceae"
+   },
+   "final": {
+    "ordem": "Lecanorales",
+    "familia": "Pilocarpaceae"
+   }
+  },
+  {
+   "nome": "byssoloma tricholum",
    "gbif": {
     "ordem": "Lecanorales",
     "familia": "Byssolomataceae"
@@ -2620,6 +3357,17 @@
    }
   },
   {
+   "nome": "byssotrema mirabile",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
    "nome": "calathella columbiana",
    "gbif": {
     "ordem": "Agaricales",
@@ -2642,25 +3390,25 @@
    }
   },
   {
-   "nome": "calloria cornea",
+   "nome": "calodon amicus",
    "gbif": {
-    "ordem": "Helotiales",
-    "familia": "Pezizellaceae"
+    "ordem": "Thelephorales",
+    "familia": "Thelephoraceae"
    },
    "final": {
-    "ordem": "Helotiales",
-    "familia": "Calloriaceae"
+    "ordem": "Thelephorales",
+    "familia": "Bankeraceae"
    }
   },
   {
-   "nome": "calloria quitensis",
+   "nome": "calonectria adianti",
    "gbif": {
-    "ordem": "Phyllachorales",
-    "familia": "Phyllachoraceae"
+    "ordem": "Amphisphaeriales",
+    "familia": "Amphisphaeriaceae"
    },
    "final": {
-    "ordem": "Helotiales",
-    "familia": "Calloriaceae"
+    "ordem": "Hypocreales",
+    "familia": "Nectriaceae"
    }
   },
   {
@@ -2668,6 +3416,17 @@
    "gbif": {
     "ordem": "Amphisphaeriales",
     "familia": "Amphisphaeriaceae"
+   },
+   "final": {
+    "ordem": "Hypocreales",
+    "familia": "Nectriaceae"
+   }
+  },
+  {
+   "nome": "calonectria guarapiensis",
+   "gbif": {
+    "ordem": "Hypocreales",
+    "familia": "Bionectriaceae"
    },
    "final": {
     "ordem": "Hypocreales",
@@ -2709,6 +3468,17 @@
   },
   {
    "nome": "calopadia bonitensis",
+   "gbif": {
+    "ordem": "Lecanorales",
+    "familia": "Byssolomataceae"
+   },
+   "final": {
+    "ordem": "Lecanorales",
+    "familia": "Pilocarpaceae"
+   }
+  },
+  {
+   "nome": "calopadia editiae",
    "gbif": {
     "ordem": "Lecanorales",
     "familia": "Byssolomataceae"
@@ -2851,10 +3621,32 @@
    }
   },
   {
+   "nome": "calyptella bakeriana",
+   "gbif": {
+    "ordem": "Agaricales",
+    "familia": "Marasmiaceae"
+   },
+   "final": {
+    "ordem": "Agaricales",
+    "familia": "Porotheleaceae"
+   }
+  },
+  {
    "nome": "calyptella capula",
    "gbif": {
     "ordem": "Agaricales",
     "familia": "Marasmiaceae"
+   },
+   "final": {
+    "ordem": "Agaricales",
+    "familia": "Porotheleaceae"
+   }
+  },
+  {
+   "nome": "calyptella palmarum",
+   "gbif": {
+    "ordem": "Agaricales",
+    "familia": "Crepidotaceae"
    },
    "final": {
     "ordem": "Agaricales",
@@ -2939,7 +3731,51 @@
    }
   },
   {
+   "nome": "campanella castaneipes",
+   "gbif": {
+    "ordem": "Agaricales",
+    "familia": "Marasmiaceae"
+   },
+   "final": {
+    "ordem": "Agaricales",
+    "familia": "Campanellaceae"
+   }
+  },
+  {
+   "nome": "campanella cucullata",
+   "gbif": {
+    "ordem": "Agaricales",
+    "familia": "Marasmiaceae"
+   },
+   "final": {
+    "ordem": "Agaricales",
+    "familia": "Campanellaceae"
+   }
+  },
+  {
+   "nome": "campanella floridana",
+   "gbif": {
+    "ordem": "Agaricales",
+    "familia": "Marasmiaceae"
+   },
+   "final": {
+    "ordem": "Agaricales",
+    "familia": "Campanellaceae"
+   }
+  },
+  {
    "nome": "campanella junghuhnii",
+   "gbif": {
+    "ordem": "Agaricales",
+    "familia": "Marasmiaceae"
+   },
+   "final": {
+    "ordem": "Agaricales",
+    "familia": "Campanellaceae"
+   }
+  },
+  {
+   "nome": "campanella marasmioides",
    "gbif": {
     "ordem": "Agaricales",
     "familia": "Marasmiaceae"
@@ -3005,6 +3841,39 @@
    }
   },
   {
+   "nome": "campylospora chaetocladia",
+   "gbif": {
+    "ordem": "Hypocreales",
+    "familia": "Nectriaceae"
+   },
+   "final": {
+    "ordem": "",
+    "familia": "Campylosporaceae"
+   }
+  },
+  {
+   "nome": "campylospora filicladia",
+   "gbif": {
+    "ordem": "Hypocreales",
+    "familia": "Nectriaceae"
+   },
+   "final": {
+    "ordem": "",
+    "familia": "Campylosporaceae"
+   }
+  },
+  {
+   "nome": "campylospora parvula",
+   "gbif": {
+    "ordem": "Hypocreales",
+    "familia": "Nectriaceae"
+   },
+   "final": {
+    "ordem": "",
+    "familia": "Campylosporaceae"
+   }
+  },
+  {
    "nome": "candelabrochaete",
    "gbif": {
     "ordem": "Polyporales",
@@ -3016,10 +3885,131 @@
    }
   },
   {
+   "nome": "candelabrochaete africana",
+   "gbif": {
+    "ordem": "Polyporales",
+    "familia": "Phanerochaetaceae"
+   },
+   "final": {
+    "ordem": "Polyporales",
+    "familia": "Irpicaceae"
+   }
+  },
+  {
+   "nome": "candelabrochaete langloisii",
+   "gbif": {
+    "ordem": "Polyporales",
+    "familia": "Phanerochaetaceae"
+   },
+   "final": {
+    "ordem": "Polyporales",
+    "familia": "Irpicaceae"
+   }
+  },
+  {
+   "nome": "candida azyma",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Trichomonascaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida butyri",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
    "nome": "candida castellani",
    "gbif": {
     "ordem": "Saccharomycetales",
     "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida ciferii",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Trichomonascaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida curvata",
+   "gbif": {
+    "ordem": "Trichosporonales",
+    "familia": "Trichosporonaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida diversa",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida glabrata",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida humicola",
+   "gbif": {
+    "ordem": "Trichosporonales",
+    "familia": "Trichosporonaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida krusei",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida lusitaniae",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Metschnikowiaceae"
    },
    "final": {
     "ordem": "Serinales",
@@ -3038,6 +4028,105 @@
    }
   },
   {
+   "nome": "candida melini",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Wickerhamomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida melinii",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Wickerhamomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida milleri",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida pelliculosa",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Wickerhamomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida peltata",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Pichiaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida pseudotropicalis",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida reukaufii",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Metschnikowiaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida robusta",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida salmanticensis",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Trichomonascaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
    "nome": "candida silvae",
    "gbif": {
     "ordem": "Saccharomycetales",
@@ -3049,10 +4138,32 @@
    }
   },
   {
+   "nome": "candida suaveolens",
+   "gbif": {
+    "ordem": "Trichosporonales",
+    "familia": "Trichosporonaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
    "nome": "candida valida",
    "gbif": {
     "ordem": "Saccharomycetales",
     "familia": "Saccharomycetaceae"
+   },
+   "final": {
+    "ordem": "Serinales",
+    "familia": "Debaryomycetaceae"
+   }
+  },
+  {
+   "nome": "candida versatilis",
+   "gbif": {
+    "ordem": "Saccharomycetales",
+    "familia": "Trichomonascaceae"
    },
    "final": {
     "ordem": "Serinales",
@@ -3082,6 +4193,28 @@
    }
   },
   {
+   "nome": "cantharellus virgineus",
+   "gbif": {
+    "ordem": "Polyporales",
+    "familia": "Polyporaceae"
+   },
+   "final": {
+    "ordem": "Cantharellales",
+    "familia": "Hydnaceae"
+   }
+  },
+  {
+   "nome": "cantharellus viridis",
+   "gbif": {
+    "ordem": "Helotiales",
+    "familia": "Chlorospleniaceae"
+   },
+   "final": {
+    "ordem": "Cantharellales",
+    "familia": "Hydnaceae"
+   }
+  },
+  {
    "nome": "cantharocybe",
    "gbif": {
     "ordem": "Agaricales",
@@ -3090,6 +4223,17 @@
    "final": {
     "ordem": "Agaricales",
     "familia": "Cuphophyllaceae"
+   }
+  },
+  {
+   "nome": "capnodium capsuliferum",
+   "gbif": {
+    "ordem": "Capnodiales",
+    "familia": "Antennulariellaceae"
+   },
+   "final": {
+    "ordem": "Capnodiales",
+    "familia": "Capnodiaceae"
    }
   },
   {
@@ -3181,6 +4325,17 @@
    }
   },
   {
+   "nome": "carbacanthographis megalospora",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Diploschistaceae"
+   }
+  },
+  {
    "nome": "carbacanthographis stictica",
    "gbif": {
     "ordem": "Ostropales",
@@ -3225,6 +4380,50 @@
    }
   },
   {
+   "nome": "caryospora",
+   "gbif": {
+    "ordem": "Pleosporales",
+    "familia": "Caryosporaceae"
+   },
+   "final": {
+    "ordem": "Pleosporales",
+    "familia": "Astrosphaeriellaceae"
+   }
+  },
+  {
+   "nome": "caryospora langloisii",
+   "gbif": {
+    "ordem": "Pleosporales",
+    "familia": "Caryosporaceae"
+   },
+   "final": {
+    "ordem": "Pleosporales",
+    "familia": "Astrosphaeriellaceae"
+   }
+  },
+  {
+   "nome": "caryospora putaminum",
+   "gbif": {
+    "ordem": "Pleosporales",
+    "familia": "Caryosporaceae"
+   },
+   "final": {
+    "ordem": "Pleosporales",
+    "familia": "Astrosphaeriellaceae"
+   }
+  },
+  {
+   "nome": "caryosporaceae",
+   "gbif": {
+    "ordem": "Pleosporales",
+    "familia": "Caryosporaceae"
+   },
+   "final": {
+    "ordem": "Pleosporales",
+    "familia": "Astrosphaeriellaceae"
+   }
+  },
+  {
    "nome": "catabotrys decidua",
    "gbif": {
     "ordem": "Boliniales",
@@ -3236,7 +4435,7 @@
    }
   },
   {
-   "nome": "catenochytridium kevorkianii",
+   "nome": "catenochytridium",
    "gbif": {
     "ordem": "Chytridiales",
     "familia": "Endochytriaceae"
@@ -3247,14 +4446,14 @@
    }
   },
   {
-   "nome": "catenulopsora praelonga",
+   "nome": "catenochytridium kevorkianii",
    "gbif": {
-    "ordem": "Pucciniales",
-    "familia": "Phakopsoraceae"
+    "ordem": "Chytridiales",
+    "familia": "Endochytriaceae"
    },
    "final": {
-    "ordem": "Pucciniales",
-    "familia": "Crossopsoraceae"
+    "ordem": "Cladochytriales",
+    "familia": "Septochytriaceae"
    }
   },
   {
@@ -3302,14 +4501,14 @@
    }
   },
   {
-   "nome": "cenangium brasiliense",
+   "nome": "ceraceomyces corymbatus",
    "gbif": {
-    "ordem": "Helotiales",
-    "familia": "Lachnaceae"
+    "ordem": "Polyporales",
+    "familia": "Irpicaceae"
    },
    "final": {
-    "ordem": "Helotiales",
-    "familia": "Cenangiaceae"
+    "ordem": "Amylocorticiales",
+    "familia": "Amylocorticiaceae"
    }
   },
   {
@@ -3335,7 +4534,40 @@
    }
   },
   {
+   "nome": "cercophora",
+   "gbif": {
+    "ordem": "Sordariales",
+    "familia": "Neoschizotheciaceae"
+   },
+   "final": {
+    "ordem": "Sordariales",
+    "familia": "Schizotheciaceae"
+   }
+  },
+  {
    "nome": "cercophora anisura",
+   "gbif": {
+    "ordem": "Sordariales",
+    "familia": "Neoschizotheciaceae"
+   },
+   "final": {
+    "ordem": "Sordariales",
+    "familia": "Schizotheciaceae"
+   }
+  },
+  {
+   "nome": "cercophora coprophila",
+   "gbif": {
+    "ordem": "Sordariales",
+    "familia": "Podosporaceae"
+   },
+   "final": {
+    "ordem": "Sordariales",
+    "familia": "Schizotheciaceae"
+   }
+  },
+  {
+   "nome": "cercophora coronata",
    "gbif": {
     "ordem": "Sordariales",
     "familia": "Neoschizotheciaceae"
@@ -3434,32 +4666,10 @@
    }
   },
   {
-   "nome": "cercospora miyakei",
-   "gbif": {
-    "ordem": "Pleosporales",
-    "familia": "Massarinaceae"
-   },
-   "final": {
-    "ordem": "Mycosphaerellales",
-    "familia": "Mycosphaerellaceae"
-   }
-  },
-  {
-   "nome": "ceriomyces fici",
+   "nome": "ceriporia alachuana",
    "gbif": {
     "ordem": "Polyporales",
-    "familia": "Fomitopsidaceae"
-   },
-   "final": {
-    "ordem": "Boletales",
-    "familia": "Boletaceae"
-   }
-  },
-  {
-   "nome": "ceriporia mellea",
-   "gbif": {
-    "ordem": "Polyporales",
-    "familia": "Phanerochaetaceae"
+    "familia": "Meruliaceae"
    },
    "final": {
     "ordem": "Polyporales",
@@ -3522,6 +4732,17 @@
    }
   },
   {
+   "nome": "cetraspora natalina",
+   "gbif": {
+    "ordem": "Diversisporales",
+    "familia": "Gigasporaceae"
+   },
+   "final": {
+    "ordem": "Gigasporales",
+    "familia": "Racocetraceae"
+   }
+  },
+  {
    "nome": "cetraspora pellucida",
    "gbif": {
     "ordem": "Diversisporales",
@@ -3533,7 +4754,7 @@
    }
   },
   {
-   "nome": "chaconia alutacea",
+   "nome": "chaconia",
    "gbif": {
     "ordem": "Pucciniales",
     "familia": "Chaconiaceae"
@@ -3574,6 +4795,17 @@
    "final": {
     "ordem": "Pleosporales",
     "familia": "Didymellaceae"
+   }
+  },
+  {
+   "nome": "chaetoporus latitans",
+   "gbif": {
+    "ordem": "Hymenochaetales",
+    "familia": "Hyphodontiaceae"
+   },
+   "final": {
+    "ordem": "Hymenochaetales",
+    "familia": "Schizoporaceae"
    }
   },
   {
@@ -3621,6 +4853,17 @@
    }
   },
   {
+   "nome": "chaetothyrina",
+   "gbif": {
+    "ordem": "Microthyriales",
+    "familia": "Micropeltidaceae"
+   },
+   "final": {
+    "ordem": "Mycosphaerellales",
+    "familia": "Phaeothecoidiellaceae"
+   }
+  },
+  {
    "nome": "chaetothyrina gelsemii",
    "gbif": {
     "ordem": "Microthyriales",
@@ -3640,6 +4883,39 @@
    "final": {
     "ordem": "Mycosphaerellales",
     "familia": "Phaeothecoidiellaceae"
+   }
+  },
+  {
+   "nome": "chaetothyrina perseae",
+   "gbif": {
+    "ordem": "Microthyriales",
+    "familia": "Micropeltidaceae"
+   },
+   "final": {
+    "ordem": "Mycosphaerellales",
+    "familia": "Phaeothecoidiellaceae"
+   }
+  },
+  {
+   "nome": "chaetothyrina vochysiae",
+   "gbif": {
+    "ordem": "Microthyriales",
+    "familia": "Micropeltidaceae"
+   },
+   "final": {
+    "ordem": "Mycosphaerellales",
+    "familia": "Phaeothecoidiellaceae"
+   }
+  },
+  {
+   "nome": "chaetothyrium musarum",
+   "gbif": {
+    "ordem": "Microthyriales",
+    "familia": "Micropeltidaceae"
+   },
+   "final": {
+    "ordem": "Chaetothyriales",
+    "familia": "Chaetothyriaceae"
    }
   },
   {
@@ -3665,6 +4941,28 @@
    }
   },
   {
+   "nome": "chapsa albida",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa albomaculata",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
    "nome": "chapsa alborosella",
    "gbif": {
     "ordem": "Ostropales",
@@ -3676,7 +4974,18 @@
    }
   },
   {
-   "nome": "chapsa alborosellus",
+   "nome": "chapsa angustispora",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa astroidea",
    "gbif": {
     "ordem": "Ostropales",
     "familia": "Graphidaceae"
@@ -3709,7 +5018,7 @@
    }
   },
   {
-   "nome": "chapsa curvata",
+   "nome": "chapsa defecta",
    "gbif": {
     "ordem": "Ostropales",
     "familia": "Graphidaceae"
@@ -3721,6 +5030,28 @@
   },
   {
    "nome": "chapsa defectosorediata",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa dilatata",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa diploschistoides",
    "gbif": {
     "ordem": "Ostropales",
     "familia": "Graphidaceae"
@@ -3764,6 +5095,17 @@
    }
   },
   {
+   "nome": "chapsa farinosa",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
    "nome": "chapsa granulifera",
    "gbif": {
     "ordem": "Ostropales",
@@ -3786,7 +5128,51 @@
    }
   },
   {
+   "nome": "chapsa inspersa",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa isidiifera",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa leprieurii",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
    "nome": "chapsa leprocarpa",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa leprocarpoides",
    "gbif": {
     "ordem": "Ostropales",
     "familia": "Graphidaceae"
@@ -3808,7 +5194,51 @@
    }
   },
   {
+   "nome": "chapsa niveocarpa",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
    "nome": "chapsa patens",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa platycarpa",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa platycarpella",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa platycarpoides",
    "gbif": {
     "ordem": "Ostropales",
     "familia": "Graphidaceae"
@@ -3852,6 +5282,50 @@
    }
   },
   {
+   "nome": "chapsa scabiomarginata",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa sp",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa stellata",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chapsa sublilacina",
+   "gbif": {
+    "ordem": "Ostropales",
+    "familia": "Graphidaceae"
+   },
+   "final": {
+    "ordem": "Graphidales",
+    "familia": "Thelotremataceae"
+   }
+  },
+  {
    "nome": "chapsa thallotrema",
    "gbif": {
     "ordem": "Ostropales",
@@ -3871,6 +5345,17 @@
    "final": {
     "ordem": "Graphidales",
     "familia": "Thelotremataceae"
+   }
+  },
+  {
+   "nome": "chiodecton inscriptum",
+   "gbif": {
+    "ordem": "Arthoniales",
+    "familia": "Opegraphaceae"
+   },
+   "final": {
+    "ordem": "Arthoniales",
+    "familia": "Roccellaceae"
    }
   },
   {
@@ -3907,6 +5392,17 @@
    }
   },
   {
+   "nome": "chloridium indicum",
+   "gbif": {
+    "ordem": "Capnodiales",
+    "familia": "Dissoconiaceae"
+   },
+   "final": {
+    "ordem": "Chaetosphaeriales",
+    "familia": "Chaetosphaeriaceae"
+   }
+  },
+  {
    "nome": "chlorosplenium aeruginascens",
    "gbif": {
     "ordem": "Helotiales",
@@ -3940,6 +5436,17 @@
    }
   },
   {
+   "nome": "choanephora",
+   "gbif": {
+    "ordem": "Mucorales",
+    "familia": "Choanephoraceae"
+   },
+   "final": {
+    "ordem": "Mucorales",
+    "familia": "Mucoraceae"
+   }
+  },
+  {
    "nome": "choanephora cucurbitarum",
    "gbif": {
     "ordem": "Mucorales",
@@ -3948,6 +5455,39 @@
    "final": {
     "ordem": "Mucorales",
     "familia": "Mucoraceae"
+   }
+  },
+  {
+   "nome": "choanephora curcubitarum",
+   "gbif": {
+    "ordem": "Mucorales",
+    "familia": "Choanephoraceae"
+   },
+   "final": {
+    "ordem": "Mucorales",
+    "familia": "Mucoraceae"
+   }
+  },
+  {
+   "nome": "choanephora infundibulifera",
+   "gbif": {
+    "ordem": "Mucorales",
+    "familia": "Choanephoraceae"
+   },
+   "final": {
+    "ordem": "Mucorales",
+    "familia": "Mucoraceae"
+   }
+  },
+  {
+   "nome": "chordomyces antarcticus",
+   "gbif": {
+    "ordem": "Glomerellales",
+    "familia": "Plectosphaerellaceae"
+   },
+   "final": {
+    "ordem": "",
+    "familia": "Trichosphaeriaceae"
    }
   },
   {
@@ -3960,1564 +5500,40 @@
     "ordem": "Agaricales",
     "familia": "Hymenogastraceae"
    }
-  },
-  {
-   "nome": "chroodiscus",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Thelotremataceae"
-   }
-  },
-  {
-   "nome": "chroodiscus australiensis",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Thelotremataceae"
-   }
-  },
-  {
-   "nome": "chroodiscus australis",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Thelotremataceae"
-   }
-  },
-  {
-   "nome": "chroodiscus coccineus",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Thelotremataceae"
-   }
-  },
-  {
-   "nome": "chroodiscus exfoliatus",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Thelotremataceae"
-   }
-  },
-  {
-   "nome": "chroodiscus neotropicus",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Thelotremataceae"
-   }
-  },
-  {
-   "nome": "chroodiscus rutilus",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Thelotremataceae"
-   }
-  },
-  {
-   "nome": "chrysomphalina",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Hygrophoraceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Hygrocybaceae"
-   }
-  },
-  {
-   "nome": "chrysomphalina grossula",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Hygrophoraceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Hygrocybaceae"
-   }
-  },
-  {
-   "nome": "chrysopsora gynoxidis",
-   "gbif": {
-    "ordem": "Lecanorales",
-    "familia": "Psoraceae"
-   },
-   "final": {
-    "ordem": "Pucciniales",
-    "familia": "Pucciniaceae"
-   }
-  },
-  {
-   "nome": "ciboria ceracea",
-   "gbif": {
-    "ordem": "Helotiales",
-    "familia": "Helotiaceae"
-   },
-   "final": {
-    "ordem": "Helotiales",
-    "familia": "Sclerotiniaceae"
-   }
-  },
-  {
-   "nome": "ciboria cerea",
-   "gbif": {
-    "ordem": "Helotiales",
-    "familia": "Helotiaceae"
-   },
-   "final": {
-    "ordem": "Helotiales",
-    "familia": "Sclerotiniaceae"
-   }
-  },
-  {
-   "nome": "ciboria peckiana",
-   "gbif": {
-    "ordem": "Helotiales",
-    "familia": "Helotiaceae"
-   },
-   "final": {
-    "ordem": "Helotiales",
-    "familia": "Sclerotiniaceae"
-   }
-  },
-  {
-   "nome": "cionothrix egenula",
-   "gbif": {
-    "ordem": "Pucciniales",
-    "familia": "Pucciniosiraceae"
-   },
-   "final": {
-    "ordem": "Pucciniales",
-    "familia": "Pucciniaceae"
-   }
-  },
-  {
-   "nome": "cionothrix praelonga",
-   "gbif": {
-    "ordem": "Pucciniales",
-    "familia": "Pucciniosiraceae"
-   },
-   "final": {
-    "ordem": "Pucciniales",
-    "familia": "Pucciniaceae"
-   }
-  },
-  {
-   "nome": "cionothrix praelongum",
-   "gbif": {
-    "ordem": "Pucciniales",
-    "familia": "Pucciniosiraceae"
-   },
-   "final": {
-    "ordem": "Pucciniales",
-    "familia": "Pucciniaceae"
-   }
-  },
-  {
-   "nome": "circinella minor",
-   "gbif": {
-    "ordem": "Mucorales",
-    "familia": "Syncephalastraceae"
-   },
-   "final": {
-    "ordem": "Mucorales",
-    "familia": "Circinellaceae"
-   }
-  },
-  {
-   "nome": "circinella muscae",
-   "gbif": {
-    "ordem": "Mucorales",
-    "familia": "Syncephalastraceae"
-   },
-   "final": {
-    "ordem": "Mucorales",
-    "familia": "Circinellaceae"
-   }
-  },
-  {
-   "nome": "circinella simplex",
-   "gbif": {
-    "ordem": "Mucorales",
-    "familia": "Syncephalastraceae"
-   },
-   "final": {
-    "ordem": "Mucorales",
-    "familia": "Circinellaceae"
-   }
-  },
-  {
-   "nome": "circinella umbellata",
-   "gbif": {
-    "ordem": "Mucorales",
-    "familia": "Syncephalastraceae"
-   },
-   "final": {
-    "ordem": "Mucorales",
-    "familia": "Circinellaceae"
-   }
-  },
-  {
-   "nome": "circinotrichum",
-   "gbif": {
-    "ordem": "Xylariales",
-    "familia": "Xylariaceae"
-   },
-   "final": {
-    "ordem": "Xylariales",
-    "familia": "Coniocessiaceae"
-   }
-  },
-  {
-   "nome": "circinotrichum falcatisporum",
-   "gbif": {
-    "ordem": "Xylariales",
-    "familia": "Xylariaceae"
-   },
-   "final": {
-    "ordem": "Xylariales",
-    "familia": "Coniocessiaceae"
-   }
-  },
-  {
-   "nome": "circinotrichum maculiforme",
-   "gbif": {
-    "ordem": "Xylariales",
-    "familia": "Xylariaceae"
-   },
-   "final": {
-    "ordem": "Xylariales",
-    "familia": "Coniocessiaceae"
-   }
-  },
-  {
-   "nome": "circinotrichum papakurae",
-   "gbif": {
-    "ordem": "Xylariales",
-    "familia": "Gyrotrichaceae"
-   },
-   "final": {
-    "ordem": "Xylariales",
-    "familia": "Coniocessiaceae"
-   }
-  },
-  {
-   "nome": "cirsosia",
-   "gbif": {
-    "ordem": "Asterinales",
-    "familia": "Asterinaceae"
-   },
-   "final": {
-    "ordem": "Asterinales",
-    "familia": "Lembosiaceae"
-   }
-  },
-  {
-   "nome": "cirsosia flabellariae",
-   "gbif": {
-    "ordem": "Asterinales",
-    "familia": "Asterinaceae"
-   },
-   "final": {
-    "ordem": "Asterinales",
-    "familia": "Lembosiaceae"
-   }
-  },
-  {
-   "nome": "cirsosia manaosensis",
-   "gbif": {
-    "ordem": "Asterinales",
-    "familia": "Asterinaceae"
-   },
-   "final": {
-    "ordem": "Asterinales",
-    "familia": "Lembosiaceae"
-   }
-  },
-  {
-   "nome": "cirsosia splendida",
-   "gbif": {
-    "ordem": "Asterinales",
-    "familia": "Asterinaceae"
-   },
-   "final": {
-    "ordem": "Asterinales",
-    "familia": "Lembosiaceae"
-   }
-  },
-  {
-   "nome": "cladonia aculeata",
-   "gbif": {
-    "ordem": "Lecanorales",
-    "familia": "Parmeliaceae"
-   },
-   "final": {
-    "ordem": "Lecanorales",
-    "familia": "Cladoniaceae"
-   }
-  },
-  {
-   "nome": "cladosporium carrione",
-   "gbif": {
-    "ordem": "Chaetothyriales",
-    "familia": "Herpotrichiellaceae"
-   },
-   "final": {
-    "ordem": "Cladosporiales",
-    "familia": "Cladosporiaceae"
-   }
-  },
-  {
-   "nome": "cladosporium fulvum",
-   "gbif": {
-    "ordem": "Mycosphaerellales",
-    "familia": "Mycosphaerellaceae"
-   },
-   "final": {
-    "ordem": "Cladosporiales",
-    "familia": "Cladosporiaceae"
-   }
-  },
-  {
-   "nome": "cladosporium paeoniae",
-   "gbif": {
-    "ordem": "Capnodiales",
-    "familia": "Davidiellaceae"
-   },
-   "final": {
-    "ordem": "Cladosporiales",
-    "familia": "Cladosporiaceae"
-   }
-  },
-  {
-   "nome": "cladosporium phyllachorae",
-   "gbif": {
-    "ordem": "Venturiales",
-    "familia": "Venturiaceae"
-   },
-   "final": {
-    "ordem": "Cladosporiales",
-    "familia": "Cladosporiaceae"
-   }
-  },
-  {
-   "nome": "cladosporium werneckii",
-   "gbif": {
-    "ordem": "Mycosphaerellales",
-    "familia": "Teratosphaeriaceae"
-   },
-   "final": {
-    "ordem": "Cladosporiales",
-    "familia": "Cladosporiaceae"
-   }
-  },
-  {
-   "nome": "clandestinotrema clandestinum",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Fissurinaceae"
-   }
-  },
-  {
-   "nome": "clandestinotrema erumpens",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Fissurinaceae"
-   }
-  },
-  {
-   "nome": "clandestinotrema leucomelanum",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Fissurinaceae"
-   }
-  },
-  {
-   "nome": "clandestinotrema stylothecium",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Fissurinaceae"
-   }
-  },
-  {
-   "nome": "clandestinotrema tenue",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Graphidaceae"
-   },
-   "final": {
-    "ordem": "Graphidales",
-    "familia": "Fissurinaceae"
-   }
-  },
-  {
-   "nome": "clarireedia bennettii",
-   "gbif": {
-    "ordem": "Helotiales",
-    "familia": "Sclerotiniaceae"
-   },
-   "final": {
-    "ordem": "Helotiales",
-    "familia": "Rutstroemiaceae"
-   }
-  },
-  {
-   "nome": "clathroporina",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Porinaceae"
-   },
-   "final": {
-    "ordem": "Gyalectales",
-    "familia": "Trichotheliaceae"
-   }
-  },
-  {
-   "nome": "clathroporina cinereonigricans",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Porinaceae"
-   },
-   "final": {
-    "ordem": "Gyalectales",
-    "familia": "Trichotheliaceae"
-   }
-  },
-  {
-   "nome": "clathroporina mastoidea",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Porinaceae"
-   },
-   "final": {
-    "ordem": "Gyalectales",
-    "familia": "Trichotheliaceae"
-   }
-  },
-  {
-   "nome": "clathroporina ocellata",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Porinaceae"
-   },
-   "final": {
-    "ordem": "Gyalectales",
-    "familia": "Trichotheliaceae"
-   }
-  },
-  {
-   "nome": "clathroporina tetracerae",
-   "gbif": {
-    "ordem": "Pertusariales",
-    "familia": "Pertusariaceae"
-   },
-   "final": {
-    "ordem": "Gyalectales",
-    "familia": "Trichotheliaceae"
-   }
-  },
-  {
-   "nome": "clathroporina wainiana",
-   "gbif": {
-    "ordem": "Ostropales",
-    "familia": "Porinaceae"
-   },
-   "final": {
-    "ordem": "Gyalectales",
-    "familia": "Trichotheliaceae"
-   }
-  },
-  {
-   "nome": "clathrus",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus americanus",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus angolensis",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus argentinus",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus chrysomycelinus",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus columnatus",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus cristatus",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus natalensis",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus preussii",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus pseudocrispus",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clathrus pusillus",
-   "gbif": {
-    "ordem": "Phallales",
-    "familia": "Phallaceae"
-   },
-   "final": {
-    "ordem": "Phallales",
-    "familia": "Clathraceae"
-   }
-  },
-  {
-   "nome": "clavaria amethystina",
-   "gbif": {
-    "ordem": "Cantharellales",
-    "familia": "Hydnaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clavariaceae"
-   }
-  },
-  {
-   "nome": "clavaria brasiliensis",
-   "gbif": {
-    "ordem": "Russulales",
-    "familia": "Peniophoraceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clavariaceae"
-   }
-  },
-  {
-   "nome": "clavaria cinerea",
-   "gbif": {
-    "ordem": "Cantharellales",
-    "familia": "Hydnaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clavariaceae"
-   }
-  },
-  {
-   "nome": "clavaria cinereoatra",
-   "gbif": {
-    "ordem": "Cantharellales",
-    "familia": "Hydnaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clavariaceae"
-   }
-  },
-  {
-   "nome": "clavaria cornea",
-   "gbif": {
-    "ordem": "Dacrymycetales",
-    "familia": "Dacrymycetaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clavariaceae"
-   }
-  },
-  {
-   "nome": "clavaria cristata",
-   "gbif": {
-    "ordem": "Cantharellales",
-    "familia": "Hydnaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clavariaceae"
-   }
-  },
-  {
-   "nome": "clavaria fusco-lilacina",
-   "gbif": {
-    "ordem": "Cantharellales",
-    "familia": "Hydnaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clavariaceae"
-   }
-  },
-  {
-   "nome": "clavariadelphus junceus",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Typhulaceae"
-   },
-   "final": {
-    "ordem": "Gomphales",
-    "familia": "Clavariadelphaceae"
-   }
-  },
-  {
-   "nome": "clavicorona turgida",
-   "gbif": {
-    "ordem": "Russulales",
-    "familia": "Auriscalpiaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clavariaceae"
-   }
-  },
-  {
-   "nome": "clavulinaceae",
-   "gbif": {
-    "ordem": "Cantharellales",
-    "familia": "Clavulinaceae"
-   },
-   "final": {
-    "ordem": "Cantharellales",
-    "familia": "Hydnaceae"
-   }
-  },
-  {
-   "nome": "climacocystis",
-   "gbif": {
-    "ordem": "Polyporales",
-    "familia": "Fomitopsidaceae"
-   },
-   "final": {
-    "ordem": "Polyporales",
-    "familia": "Climacocystaceae"
-   }
-  },
-  {
-   "nome": "climacocystis borealis",
-   "gbif": {
-    "ordem": "Polyporales",
-    "familia": "Fomitopsidaceae"
-   },
-   "final": {
-    "ordem": "Polyporales",
-    "familia": "Climacocystaceae"
-   }
-  },
-  {
-   "nome": "clitocybe",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe armeniaca",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Physalacriaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe atra",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Pseudoclitocybaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe candicans",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe cervina",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe clavipes",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Hygrophoraceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe coprophila",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Hygrophoraceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe deceptiva",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe dennisii",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe ditopa",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe exilis",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe fragrans",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe fucata",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe gallinacea",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe hepatica",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe luscina",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe metachrous",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe murinifolia",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe nauseosa",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe neoicteriana",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe odora",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe opaca",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe orbiformis",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe papilionacea",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe paropsis",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe phyllophila",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe puiggarii",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe rivulosa",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe robusta",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe similis",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe sublilacina",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe subnimbata",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe subtilis",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe tuba",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe tucala",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe vespertilio",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Entolomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe vibecina",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybe vilescens",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "clitocybula",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Marasmiaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Porotheleaceae"
-   }
-  },
-  {
-   "nome": "clitocybula azurea",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Marasmiaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Porotheleaceae"
-   }
-  },
-  {
-   "nome": "clitocybula oculus",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Marasmiaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Porotheleaceae"
-   }
-  },
-  {
-   "nome": "coenogonium complexum",
-   "gbif": {
-    "ordem": "Gyalectales",
-    "familia": "Gyalectaceae"
-   },
-   "final": {
-    "ordem": "Gyalectales",
-    "familia": "Coenogoniaceae"
-   }
-  },
-  {
-   "nome": "colletotrichum lagenaria",
-   "gbif": {
-    "ordem": "Helotiales",
-    "familia": "Drepanopezizaceae"
-   },
-   "final": {
-    "ordem": "Glomerellales",
-    "familia": "Glomerellaceae"
-   }
-  },
-  {
-   "nome": "colletotrichum oligochaetum",
-   "gbif": {
-    "ordem": "Helotiales",
-    "familia": "Drepanopezizaceae"
-   },
-   "final": {
-    "ordem": "Glomerellales",
-    "familia": "Glomerellaceae"
-   }
-  },
-  {
-   "nome": "collybia",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia aggregata",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia albello-avellanea",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia aluticolor",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia alveolata",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Physalacriaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia amazonensis",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia apiahyna",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia aquosa",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Omphalotaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia atrata",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Lyophyllaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia bakeri",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia batistae",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia boyacensis",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia brunneocephala",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia butyracea",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Omphalotaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia chordipes",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia cirrhata",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia collybioides",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Omphalotaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia confluens",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Omphalotaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia cookei",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia coracicolor",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Omphalotaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia distorta",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Omphalotaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia embrapaensis",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia excentrica",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Marasmiaceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia fascicularis",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia harrisii",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia heterocherlus",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
-  },
-  {
-   "nome": "collybia inconspicua",
-   "gbif": {
-    "ordem": "Agaricales",
-    "familia": "Tricholomataceae"
-   },
-   "final": {
-    "ordem": "Agaricales",
-    "familia": "Clitocybaceae"
-   }
   }
  ],
  "generosComMaisDeUmaFamilia": {
+  "acrotheca": [
+   "Mycosphaerellaceae",
+   ""
+  ],
   "actinoteichus": [
    "",
    "Gomphillaceae"
   ],
-  "annularia": [
-   "Pluteaceae",
-   "Agaricaceae"
+  "antennaria": [
+   "Metacapnodiaceae",
+   "Capnodiaceae"
   ],
   "anthoseptobasidium": [
    "",
    "Septobasidiaceae"
   ],
+  "aphanopeltis": [
+   "Asterinaceae",
+   "Microthyriaceae"
+  ],
   "ascomycetella": [
    "",
    "Cookellaceae"
+  ],
+  "aseroe": [
+   "Clathraceae",
+   "Phallaceae"
+  ],
+  "asteridium": [
+   "Meliolaceae",
+   "Asterinaceae"
   ],
   "atractina": [
    "",
@@ -5535,6 +5551,10 @@
    "Ceratobasidiaceae",
    "Botryobasidiaceae"
   ],
+  "cephalosporium": [
+   "",
+   "Nectriaceae"
+  ],
   "ceracea": [
    "",
    "Dacrymycetaceae"
@@ -5542,6 +5562,10 @@
   "cerocorticium": [
    "Phanerochaetaceae",
    "Pterulaceae"
+  ],
+  "chaetostroma": [
+   "Stachybotryaceae",
+   ""
   ],
   "cladoderris": [
    "Panaceae",
@@ -5578,9 +5602,16 @@
    "Perisporiopsidaceae",
    "Bertiaceae"
   ],
+  "diplococcium": [
+   "Mollisiaceae",
+   "Helminthosphaeriaceae"
+  ],
+  "endomycopsis": [
+   "Saccharomycopsidaceae",
+   "Debaryomycetaceae"
+  ],
   "galera": [
    "Hymenogastraceae",
-   "Agaricaceae",
    "Bolbitiaceae"
   ],
   "geaster": [
@@ -5595,7 +5626,7 @@
    "Dacryobolaceae",
    "Peniophoraceae",
    "Phanerochaetaceae",
-   "Stereaceae",
+   "Sebacinaceae",
    "Rickenellaceae"
   ],
   "grandinia": [
@@ -5613,13 +5644,15 @@
   ],
   "guignardia": [
    "Phyllostictaceae",
-   "Phyllachoraceae",
+   "Dothideaceae",
    "Hyponectriaceae",
-   "Botryosphaeriaceae"
+   "Phyllachoraceae",
+   "Botryosphaeriaceae",
+   ""
   ],
   "hansenula": [
-   "Wickerhamomycetaceae",
-   "Saccharomycetaceae"
+   "Saccharomycetaceae",
+   "Wickerhamomycetaceae"
   ],
   "hansfordina": [
    "Micropeltidaceae",
@@ -5628,15 +5661,13 @@
   "helotium": [
    "Tricladiaceae",
    "Rutstroemiaceae",
-   "",
    "Sclerotiniaceae",
-   "Orbiliaceae",
    "Helotiaceae",
-   "Cenangiaceae",
-   "Gelatinodiscaceae"
+   "Cenangiaceae"
   ],
   "heterochaetella": [
    "Exidiaceae",
+   "Auriculariaceae",
    "Hyaloriaceae"
   ],
   "heteroporus": [
@@ -5644,8 +5675,12 @@
    "Steccherinaceae"
   ],
   "hirneolina": [
-   "",
-   "Auriculariaceae"
+   "Auriculariaceae",
+   ""
+  ],
+  "hormisciella": [
+   "Metacapnodiaceae",
+   "Euantennariaceae"
   ],
   "hyalopus": [
    "Sarocladiaceae",
@@ -5704,11 +5739,12 @@
   ],
   "laschia": [
    "Steccherinaceae",
+   "Marasmiaceae",
    "Mycenaceae"
   ],
   "leptophyma": [
-   "Schizothyriaceae",
-   "Microstromataceae"
+   "Microstromataceae",
+   "Schizothyriaceae"
   ],
   "lloydella": [
    "Polyporaceae",
@@ -5716,9 +5752,13 @@
   ],
   "macrophoma": [
    "Botryosphaeriaceae",
-   "Dermateaceae",
    "",
+   "Dermateaceae",
    "Phacidiaceae"
+  ],
+  "massalongiella": [
+   "Nitschkiaceae",
+   "Phyllachoraceae"
   ],
   "melanconium": [
    "Melanconidaceae",
@@ -5730,8 +5770,8 @@
    ""
   ],
   "metasphaeria": [
-   "Amphisphaeriaceae",
-   "Saccotheciaceae"
+   "Saccotheciaceae",
+   "Amphisphaeriaceae"
   ],
   "microcalliopsis": [
    "Chaetothyriaceae",
@@ -5741,13 +5781,13 @@
    "Planistromellaceae",
    "Mycosphaerellaceae"
   ],
+  "microdiplodia": [
+   "Botryosphaeriaceae",
+   ""
+  ],
   "microphiale": [
    "",
    "Coenogoniaceae"
-  ],
-  "microthelia": [
-   "Monoblastiaceae",
-   "Astrosphaeriellaceae"
   ],
   "microthyriella": [
    "Schizothyriaceae",
@@ -5755,24 +5795,48 @@
    "Micropeltidaceae"
   ],
   "monosporium": [
-   "Microascaceae",
-   ""
+   "",
+   "Microascaceae"
+  ],
+  "monotospora": [
+   "Chaetomiaceae",
+   "Acrogenosporaceae"
+  ],
+  "morfea": [
+   "Capnodiaceae",
+   "Metacapnodiaceae"
+  ],
+  "naematoloma": [
+   "Hymenogastraceae",
+   "Strophariaceae"
   ],
   "neokneiffia": [
    "",
    "Hyphodermataceae"
   ],
+  "nothopanus": [
+   "Pleurotaceae",
+   "Omphalotaceae"
+  ],
   "nummularia": [
    "Graphostromataceae",
    "Hypoxylaceae",
-   "Xylariaceae"
+   "Xylariaceae",
+   "Boliniaceae"
+  ],
+  "oidium": [
+   "Erysiphaceae",
+   "Dipodascaceae"
   ],
   "omphalia": [
    "Tricholomataceae",
    "Mycenaceae",
-   "Marasmiaceae",
-   "Omphalotaceae",
-   "Hygrophoraceae"
+   "Hygrophoraceae",
+   "Marasmiaceae"
+  ],
+  "parasterina": [
+   "Asterinaceae",
+   ""
   ],
   "parodiopsis": [
    "Perisporiopsidaceae",
@@ -5780,6 +5844,7 @@
   ],
   "pellicularia": [
    "Botryobasidiaceae",
+   "Ceratobasidiaceae",
    "Corticiaceae"
   ],
   "phaeangella": [
@@ -5795,6 +5860,10 @@
    "Rutstroemiaceae",
    "Sarcoscyphaceae"
   ],
+  "phlogiotis": [
+   "Exidiaceae",
+   ""
+  ],
   "pholiotella": [
    "Bolbitiaceae",
    "Strophariaceae"
@@ -5802,6 +5871,14 @@
   "phylloporina": [
    "Pertusariaceae",
    "Strigulaceae"
+  ],
+  "pilacre": [
+   "",
+   "Phleogenaceae"
+  ],
+  "plochmopeltidella": [
+   "Schizothyriaceae",
+   "Micropeltidaceae"
   ],
   "pogonomyces": [
    "Polyporaceae",
@@ -5811,13 +5888,13 @@
    "Hymenochaetaceae",
    "Meripilaceae",
    "Schizoporaceae",
+   "",
+   "Fomitopsidaceae",
    "Dacryobolaceae",
    "Polyporaceae",
    "Incrustoporiaceae",
    "Steccherinaceae",
-   "",
    "Cerrenaceae",
-   "Fomitopsidaceae",
    "Auriculariaceae",
    "Irpicaceae",
    "Phanerochaetaceae",
@@ -5837,7 +5914,6 @@
    "Rickenellaceae",
    "Radulomycetaceae",
    "Meruliaceae",
-   "Gelatoporiaceae",
    "Schizoporaceae",
    "Rigidoporaceae",
    "Fomitopsidaceae",
@@ -5874,6 +5950,14 @@
    "Meruliaceae",
    "Hyphodermataceae"
   ],
+  "saccoblastia": [
+   "Saccoblastiaceae",
+   "Phleogenaceae"
+  ],
+  "schizopeltis": [
+   "Schizothyriaceae",
+   "Microthyriaceae"
+  ],
   "scolecopeltis": [
    "Micropeltidaceae",
    "Parmulariaceae"
@@ -5886,6 +5970,10 @@
    "Microtheliopsidaceae",
    "Mycosphaerellaceae"
   ],
+  "setopeltis": [
+   "",
+   "Micropeltidaceae"
+  ],
   "spegazziniella": [
    "Schizothyriaceae",
    "Micropeltidaceae"
@@ -5896,6 +5984,7 @@
   ],
   "sphaerostilbe": [
    "Nectriaceae",
+   "Bionectriaceae",
    ""
   ],
   "sporochisma": [
@@ -5905,6 +5994,7 @@
   "stereogloeocystidium": [
    "Podoscyphaceae",
    "Polyporaceae",
+   "Stereaceae",
    "Phanerochaetaceae",
    "Gloeophyllaceae"
   ],
@@ -5913,6 +6003,7 @@
    ""
   ],
   "torulopsis": [
+   "Piskurozymaceae",
    "Debaryomycetaceae",
    "",
    "Saccharomycetaceae"
@@ -5926,12 +6017,17 @@
    "Graphidaceae"
   ],
   "volvaria": [
+   "",
    "Pluteaceae",
-   ""
+   "Agaricaceae"
   ],
   "zignoella": [
    "Chaetosphaeriaceae",
    "Stachybotryaceae"
+  ],
+  "zukalia": [
+   "Chaetothyriaceae",
+   "Pseudoperisporiaceae"
   ]
  },
  "familiasComMaisDeUmaOrdem": {
@@ -5941,9 +6037,12 @@
    "Sordariales",
    "Acarosporales",
    "Saccharomycetales",
+   "Acrospermales",
+   "Helotiales",
    "Pucciniales",
    "Agaricostilbales",
    "Leotiales",
+   "Hymenochaetales",
    "Pleosporales",
    "Amphisphaeriales",
    "Amplistromatales",
@@ -5954,11 +6053,11 @@
    "Archaeorhizomycetales",
    "Archaeosporales",
    "Arthoniales",
-   "Hypocreales",
    "Capnodiales",
    "Asterinales",
    "Atheliales",
    "Atractiellales",
+   "Atractosporales",
    "Botryosphaeriales",
    "Baeomycetales",
    "Basidiobolales",
@@ -5971,13 +6070,16 @@
    "Verrucariales",
    "Kirschsteiniotheliales",
    "Trechisporales",
-   "Helotiales",
+   "Pisorisporiales",
    "Calcarisporiellales",
    "Caliciales",
    "Calosphaeriales",
    "Candelariales",
    "Cantharellales",
    "Lecanorales",
+   "Hypocreales",
+   "Cephalothecales",
+   "Microascales",
    "Chaetosphaeriales",
    "Chaetothyriales",
    "Onygenales",
@@ -5985,7 +6087,8 @@
    "Cladochytriales",
    "Stereopsidales",
    "Coniochaetales",
-   "Hymenochaetales",
+   "Conioscyphales",
+   "Coronophorales",
    "Corticiales",
    "Venturiales",
    "Erythrobasidiales",
@@ -5996,21 +6099,24 @@
    "Phaeomoniellales",
    "Endogonales",
    "Entomophthorales",
+   "Entylomatales",
    "Eurotiales",
    "Exobasidiales",
    "Geastrales",
    "Geoglossales",
    "Russulales",
+   "Gloeophyllales",
    "Glomerales",
    "Glomerellales",
    "Gomphales",
    "Graphidales",
+   "Hysteriales",
    "Gromochytriales",
    "Gyalectales",
    "Harpellales",
    "Heterogastridiales",
    "Hysterangiales",
-   "Hysteriales",
+   "Jobellisiales",
    "Kickxellales",
    "Lecideales",
    "Lepidostromatales",
@@ -6020,13 +6126,15 @@
    "Lulworthiales",
    "Magnaporthales",
    "Teloschistales",
-   "Microascales",
+   "Meliolales",
+   "Microbotryales",
    "Monoblastiales",
    "Monoblepharidales",
    "Mortierellales",
    "Mucorales",
    "Muyocopronales",
    "Mycosphaerellales",
+   "Mytilinidiales",
    "Natipusillales",
    "Neocallimastigales",
    "Olpidiales",
@@ -6034,19 +6142,19 @@
    "Orbiliales",
    "Dothideales",
    "Pachnocybales",
-   "Coronophorales",
    "Paraglomerales",
+   "Pararamichloridiales",
    "Patellariales",
    "Peltigerales",
    "Pertusariales",
    "Pezizales",
    "Phacidiales",
+   "Phaeotrichales",
    "Phallales",
    "Phomatosporales",
    "Phyllachorales",
    "Platygloeales",
    "Physodermatales",
-   "Pisorisporiales",
    "Pyrenulales",
    "Pseudodactylariales",
    "Pyxidiophorales",
@@ -6064,14 +6172,16 @@
    "Spiculogloeales",
    "Spizellomycetales",
    "Sporidiobolales",
-   "Gloeophyllales",
    "Strigulales",
    "Microstromatales",
+   "Talbotiomycetales",
    "Taphrinales",
    "Thelebolales",
    "Thelephorales",
    "Thelocarpales",
    "Tremellodendropsidales",
+   "Trichosphaeriales",
+   "Tritirachiales",
    "Trypetheliales",
    "Tubeufiales",
    "Umbilicariales",
@@ -6079,8 +6189,11 @@
    "Violaceomycetales",
    "Wallemiales",
    "Dipodascales",
-   "Zoopagales"
+   "Zoopagales",
+   "Zygophlyctidales"
   ]
  },
- "ordensForaDoOutline": []
+ "ordensForaDoOutline": [
+  "Trichosphaeriales"
+ ]
 }
