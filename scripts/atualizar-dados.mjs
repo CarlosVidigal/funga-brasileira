@@ -4,6 +4,7 @@
 import fs from 'node:fs/promises'; import path from 'node:path';
 import { num, dentro, ufDeEm, poligonosDe, corrigirCoord, chaveDup, mapaOrdens, linhagem } from './nucleo.mjs';
 import { INAT_DS, RB_DS, JB, slimInat, slimGbif, slimSplink } from './registros.mjs';
+import { atualizarFfb } from './ffb.mjs';
 const DIR = path.resolve('data'), UFDIR = path.join(DIR, 'uf');
 // sigla, nome, código IBGE. A ordem alfabética dos nomes dá o índice do GADM no GBIF (ES = BRA.8_1)
 const UFL = [['AC','Acre',12],['AL','Alagoas',27],['AP','Amapá',16],['AM','Amazonas',13],['BA','Bahia',29],['CE','Ceará',23],['DF','Distrito Federal',53],['ES','Espírito Santo',32],['GO','Goiás',52],['MA','Maranhão',21],['MT','Mato Grosso',51],['MS','Mato Grosso do Sul',50],['MG','Minas Gerais',31],['PA','Pará',15],['PB','Paraíba',25],['PR','Paraná',41],['PE','Pernambuco',26],['PI','Piauí',22],['RJ','Rio de Janeiro',33],['RN','Rio Grande do Norte',24],['RS','Rio Grande do Sul',43],['RO','Rondônia',11],['RR','Roraima',14],['SC','Santa Catarina',42],['SP','São Paulo',35],['SE','Sergipe',28],['TO','Tocantins',17]];
@@ -145,6 +146,7 @@ async function main() {
 
   const nomes = new Map(); for (const rs of Object.values(porUF)) for (const r of rs) if (r.k && r.sci && !nomes.has(r.k)) nomes.set(r.k, r.sci);
   await tent('taxonomia', () => atualizarTaxonomia(nomes));
+  const ffb = await tent('ffb', () => comTempo(atualizarFfb(path.join(DIR, 'funga-ffb.json')), 20 * 60 * 1000)); // lista oficial, com as UFs de cada nome
   const velho = await lerJ('resumo.json', {}), resumo = { funga: 2, ufs: {}, funil, tempos: t0 }; let mudou = false, total = 0;
   const antIds = new Set(Object.values(ant).flat().map(r => r.id)), novosIds = new Set(base.filter(t => vistos.has(t.r.id)).map(t => t.r.id));
   for (const uf of Object.keys(porUF)) { const rs = porUF[uf].sort((a, b) => a.id < b.id ? -1 : 1), raw = { inat: [], jabot: [], gbif: [], sibbr: [], splink: [] }, cont = { inat: 0, jabot: 0, gbif: 0, splink: 0 }, esp = new Set();
@@ -156,7 +158,7 @@ async function main() {
   const hist = velho.syncHistory || []; if (mudou || !velho.version) hist.push({ label: agora.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), t: agora.toISOString(), added: adicionados, changed: 0, removed: removidos });
   await fs.writeFile(path.join(DIR, 'registros-descartados.csv'), desc.join('\n'));
   const version = (velho.version || 0) + (mudou || !velho.version ? 1 : 0);
-  Object.assign(resumo, { version, lastUpdated: mudou ? agora.toISOString() : velho.lastUpdated || agora.toISOString(), lastChecked: agora.toISOString(), total, failures: falhas, syncHistory: hist.slice(-104) });
+  Object.assign(resumo, { ffb: ffb || null, version, lastUpdated: mudou ? agora.toISOString() : velho.lastUpdated || agora.toISOString(), lastChecked: agora.toISOString(), total, failures: falhas, syncHistory: hist.slice(-104) });
   await fs.writeFile(path.join(DIR, 'resumo.json'), JSON.stringify(resumo));
   console.log(`Base v${version}: ${total} registros, ${Object.keys(falhas).length} avisos.`);
 }
